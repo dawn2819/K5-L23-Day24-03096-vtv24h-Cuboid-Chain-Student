@@ -62,7 +62,7 @@ Các thông số điểm LiDAR (`total`, `in_50m`, `z_p5`) được đo trực t
 
 | Phần việc | Tác giả (Self) | Hộp `r0` | Hộp `r1_T` | Kept | Edited | Deleted | Added | Chi phí sửa | Tiết kiệm | Cờ `checks_starter.py` còn lại |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `L1` | `Dang` | `84` (79 ≤50m) | `84` (79 ≤50m) | `82` | `2` *(5 hộp có tinh chỉnh)* | `0` | `0` | `1.0` | `98,8%` | `24` (giảm từ `26`) |
+| `L1` | `Dang` | `84` (79 ≤50m) | `84` (79 ≤50m) | `67` | `15` *(22 hộp tinh chỉnh; `#6539, #6545` tính 2 del + 2 add trong `prelabel cost`)* | `2` | `2` | `10.1` | `88,0%` | `4` (giảm từ `26`; 4 cờ còn lại đều là false alarm) |
 | `L2` | `Hai` | `73` (71 ≤50m) | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | `32` (trước sửa) |
 | `L3` | `Linh` | `76` (74 ≤50m) | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | `14` (trước sửa) |
 | **Tổng** | **3 thành viên** | **`233`** | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ |
@@ -71,7 +71,7 @@ Các thông số điểm LiDAR (`total`, `in_50m`, `z_p5`) được đo trực t
 
 | Thành viên | `E1` | `E2` | `E3` | `E4` | `E5` | `E6` | `E7` | `E8` | `E9` | Tổng lỗi tự bắt | Ca mơ hồ bàn giao cho `K1` lưu ý |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `Dang` (`L1`) | `0` | `4` | `2` | `0` | `0` | `0` | `0` | `1` | `0` | `7` (5 hộp) | `s01f02 #6466` (lỗi `ground_z` 5% kéo xuống `-2,37 m`); còn `24` cờ `E2/E3` (`s01f02`, `s03f08`, `s04f41`, `s05f19`, `s05f35`) chuyển `K1` (`Hai`) rà tiếp theo `guideline_v0` |
+| `Dang` (`L1`) | `1` | `18` | `17` | `2` | `0` | `0` | `0` | `5` | `0` | `43` (22 hộp) | Đã xử lý sạch toàn bộ lỗi thực trong `24` cờ `E2/E3`; chỉ giữ nguyên `4` cờ false alarm đã xác minh cho `K1` (`Hai`) đối chiếu: `s01f02 #6466` (`ground_z` 5% dính nhiễu `-2,37 m`), `s01f02 #6487` (xe trước che đáy nên `ground_z` dính thân xe `-1,06 m`), `s03f08 #6505` (`Cyclist` trên làn xe đạp cao `-1,43 m`, cao hơn lòng đường `-1,73 m`), `s05f19 #6538` (SUV sau bụi hoa đổ `ground_z` `-0,74 m`, thân thực chạm mặt đường `-1,47 m`) |
 | `Hai` (`L2`) | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[TBD]_ | _[Ghi frame/box_id nếu có ca phân xử]_ |
 | `Linh` (`L3`) | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[TBD]_ | _[Ghi frame/box_id nếu có ca phân xử]_ |
 
