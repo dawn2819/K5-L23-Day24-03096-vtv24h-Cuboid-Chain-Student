@@ -1,0 +1,37 @@
+# TEAM · Day 24
+
+- Mã nhóm: `03096-vtv24h`
+- Lớp: `K5-L23`
+- SEED chia 18 frame ngẫu nhiên (`Data-VF`, 300 frame): `202624`
+
+Dùng bí danh hoặc mã vai trong CSV/audit log; bảng dưới ánh xạ đầy đủ bí danh ↔ họ tên ↔ mã học viên và vai trò qua **3 vòng review** (Vòng 1 tự review chính mình → Vòng 2 kiểm chéo `schedule.csv` → Vòng 3 kiểm chéo đảo cặp có cổng QC `schedule_r2.csv`).
+
+## Thành viên & Vai trò cố định
+
+| Bí danh (CSV/CLI) | Họ và tên | Mã học viên | Phần việc T (6 frame) | Vai phụ trách cố định |
+| --- | --- | --- | --- | --- |
+| `Dang` | Vũ Văn Đằng | `2A202603046` | `L1` | **Guideline Owner & Điều phối chuyền tay** (`guideline_v0.md`, `guideline_v1.md`, `cr_form.csv`, canh giờ & tên file) |
+| `Hai` | Đinh Hồng Hải | `2A202603096` | `L2` | **Script Lead & Cổng QC** (`checks.py`, `script_eval.py`, `bev_viz.py`, `script_report.md`) |
+| `Linh` | Bùi Thảo Linh | `2A202603093` | `L3` | **Audit Lead & QA Lead QC5** (`audit_log_*.csv`, `audit_report.py`, `member_report_v0/v1.md`, `qc5.csv`, `qc5-frames.csv`, `decision.md`) |
+
+## Ma trận chuyền tay qua 3 vòng review
+
+| Phần việc | 6 frame được giao | Vòng 1 · Tự review chính mình (`T → Self`) | Vòng 2 · Kiểm chéo 1 (`schedule.csv`) | Vòng 3 · Kiểm chéo 2 có cổng QC (`schedule_r2.csv`) |
+| --- | --- | --- | --- | --- |
+| `L1` | `s04f50 s04f20 s03f24 s01f22 s01f06 s02f25` | `Dang` (T) tự kiểm `r0_L1 → r1_L1_T` | `Hai` (K1) → `Linh` (K2) | `Linh` (K1) → `Hai` (K2) |
+| `L2` | `s03f09 s05f49 s03f47 s02f27 s02f40 s05f02` | `Hai` (T) tự kiểm `r0_L2 → r1_L2_T` | `Linh` (K1) → `Dang` (K2) | `Dang` (K1) → `Linh` (K2) |
+| `L3` | `s05f14 s01f43 s01f57 s02f11 s01f45 s01f27` | `Linh` (T) tự kiểm `r0_L3 → r1_L3_T` | `Dang` (K1) → `Hai` (K2) | `Hai` (K1) → `Dang` (K2) |
+
+| Trách nhiệm | Thành viên |
+| --- | --- |
+| Guideline và mã lỗi | Vũ Văn Đằng (`Dang` · `2A202603046`) |
+| Gom audit và snapshot | Bùi Thảo Linh (`Linh` · `2A202603093`) |
+| Sprint script | Đinh Hồng Hải (`Hai` · `2A202603096`) |
+| Nghiệm thu QC 5 | Bùi Thảo Linh (`Linh` · `2A202603093`) |
+| Điều phối lịch & đồng hồ | Vũ Văn Đằng (`Dang` · `2A202603046`) |
+
+## Cam kết cải thiện cá nhân (cập nhật sau Vòng 2 vào báo cáo nhóm)
+
+- `Dang` (`2A202603046`): [Điền việc đã làm ở Vòng 1–2 và 1 thay đổi định lượng thử ở Vòng 3]
+- `Hai` (`2A202603096`): [Điền việc đã làm ở Vòng 1–2 và 1 thay đổi định lượng thử ở Vòng 3]
+- `Linh` (`2A202603093`): [Điền việc đã làm ở Vòng 1–2 và 1 thay đổi định lượng thử ở Vòng 3]
