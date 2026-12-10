@@ -3,7 +3,7 @@
 - **Nhóm:** `03096-vtv24h` (`K5-L23`)
 - **Script Lead:** Đinh Hồng Hải (`Hai`, `2A202603096`) · **Phối hợp:** Vũ Văn Đằng (`Dang`), Bùi Thảo Linh (`Linh`)
 - **Mã nguồn script:** [`ket-qua/checks.py`](checks.py) (**9 luật**: 3 luật gốc `checks_starter.py` + 6 luật mới của nhóm)
-- **Phạm vi đo thực tế hiện tại:** Snapshot `r1_L1_T.csv` (`79` cuboid `≤ 50 m`, `6` frame `L1`) đối chiếu với [`ket-qua/audit_log_r1.csv`](audit_log_r1.csv) (`35` dòng lỗi `luot=2` do `Hai` kiểm `L1`). *(Khi `Linh` và `Dang` hoàn tất `r1_L2_K1`, `r1_L3_T`, `r1_L3_K1` và gộp đủ `audit_log_r1.csv`, nhóm chạy lại đúng 1 lệnh `scripts/script_eval.py --round 1 --schedule ket-qua/schedule.csv` ở Mục 6 để cập nhật bộ số 6 snapshot toàn nhóm.)*
+- **Phạm vi đo thực tế (chốt 100% Vòng 1):** Toàn bộ **6 snapshot trước lượt kiểm** theo `ket-qua/schedule.csv` (`r1_L1_T.csv`, `r1_L1_K1.csv`, `r1_L2_T.csv`, `r1_L2_K1.csv`, `r1_L3_T.csv`, `r1_L3_K1.csv`) đối chiếu với [`ket-qua/audit_log_r1.csv`](audit_log_r1.csv) (`111` dòng kiểm chéo đã khóa đủ `T → K1 → K2` cho cả `L1, L2, L3`), xuất chính thức ra [`ket-qua/script_eval_r1.json`](script_eval_r1.json) và [`ket-qua/flags_eval_r1.csv`](flags_eval_r1.csv).
 
 ---
 
@@ -13,91 +13,89 @@ Nhóm giữ nguyên 3 luật cơ sở của `scripts/checks_starter.py` làm đ�
 
 | STT | Tên luật | Nguồn | Mã lỗi | Quy tắc & ngưỡng kỹ thuật | Lỗ hổng BTC được khắc phục |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | `R_DAY` | Starter | `E2` | `|bot - ground_z| > 0,30 m` (dùng `percentile 5%` vành `4 m`) | Đường nền BTC (bộc lộ `0/4` precision do nhiễu điểm/bụi cây) |
-| 2 | `R_SIZE` | Starter | `E3` | `l, w, h` ngoài `SIZES[cls] × [0,85; 1,15]` | Đường nền BTC (bỏ lọt mọi `Truck` nhỏ vì `SIZES["Truck"]` bao trùm `Car`) |
+| 1 | `R_DAY` | Starter | `E2` | `|bot - ground_z| > 0,30 m` (dùng `percentile 5%` vành `4 m`) | Đường nền BTC (`0/13` precision trên bộ 6 snapshot do nhạy nhiễu/bụi cây) |
+| 2 | `R_SIZE` | Starter | `E3` | `l, w, h` ngoài `SIZES[cls] × [0,85; 1,15]` | Đường nền BTC (`0` cờ trên toàn bộ `21` lỗi `E3` vì biên quá rộng & `Truck` bao trùm `Car`) |
 | 3 | `R_PTS` | Starter | `E6` | Tổng điểm trong hộp `< 5` (tính cả điểm mặt đường) | Đường nền BTC (hộp ma sát đất vẫn `≥ 5` điểm nên thoát kiểm) |
-| 4 | **`R_DAY_STRICT`** | **Nhóm (mới)** | `E2` | Ước lượng nền bền vững `robust_ground_z` (lọc `z ∈ (-2,8; -0,35) m`, `p10` + trung vị dải `[p10-0,12; p10+0,20]`, loại vành bụi cây `med > -1,25 m` cho xe), cờ khi `|bot - robust_ground| > 0,16 m` | Khắc phục lệch pha `0,30 m` vs Gold `0,20 m` (`[R-03096-03]`) và triệt `4/4` cờ giả của `R_DAY` |
+| 4 | **`R_DAY_STRICT`** | **Nhóm (mới)** | `E2` | Ước lượng nền bền vững `robust_ground_z` (lọc `z ∈ (-2,8; -0,35) m`, `p10` + trung vị dải `[p10-0,12; p10+0,20]`, loại vành bụi cây `med > -1,25 m` cho xe), cờ khi `|bot - robust_ground| > 0,16 m` | Khắc phục lệch pha `0,30 m` vs Gold `0,20 m` (`[R-03096-03]`) và triệt sạch `13/13` cờ giả của `R_DAY` |
 | 5 | **`R_NON_GROUND_PTS`** | **Nhóm (mới)** | `E6` | Đếm điểm **phi-mặt-đất** `z > ground + 0,15 m`; cờ khi `< 5` điểm | Bịt lỗ hổng `rule_pts` đếm lẫn điểm mặt đường (`[R-03096-06]`, `ĐX-04`) |
 | 6 | **`R_DUP_IOU`** | **Nhóm (mới)** | `E6` | Tính `BEV-IoU` xoay 2D chính xác (Sutherland–Hodgman) với các hộp lân cận trong `12 m`; cờ khi `BEV-IoU > 0,30` | Bắt hộp trùng lặp chồng lấn từ pre-label/thao tác gán (`[R-03096-07]`) |
 | 7 | **`R_CLASS_SIZE_CONFLICT`** | **Nhóm (mới)** | `E4` | Phá vùng chồng lấn `SIZES`: `Truck` (`h < 1,85` hoặc `l < 3,8 & h < 1,95`), `Car` (`l > 5,6` hoặc `h > 2,15`), `Bus` (`l < 7,5` hoặc `h < 2,65`), `Pedestrian` (`l/w > 1,15`), `Cyclist` (`l < 1,2 & w < 0,65`) | Khắc phục chồng lấn `Car/Truck/Bus` trong `SIZES` (`[R-03096-04]`, `ĐX-02`) |
-| 8 | **`R_YAW_PCA`** | **Nhóm (mới)** | `E1` | 2D PCA điểm thân xe (`z > g+0,25 m`) trong trụ tròn `r = min(0,55l, 6,5 m)` loại trừ hộp lân cận (`n ≥ 40`, `λ₁/λ₂ ≥ 3,0`, dài `≥ 2,5 m`, rộng `≥ 0,6 m`); cờ khi lệch trục chính `> 25°` (mod `180°`) | Gợi ý kiểm `E1` lệch ngang/chéo (`25°–155°`) (`[R-03096-01]`). *Giới hạn vật lý:* PCA đối xứng `180°` nên không tự phân biệt ngược đầu `0° vs 180°` nếu không nhìn camera |
-| 9 | **`R_HEADROOM`** | **Nhóm (mới)** | `E3` | Với hộp có `≥ 15` điểm phi-mặt-đất, cờ khi nóc hộp dư khoảng trống `top - zmax > 0,38 m` | Bắt lỗi hộp quá cao (`Pedestrian h > 2,0 m`, `Car/SUV h = 2,2 m`) mà `R_SIZE` bỏ sót do biên ±15% quá rộng |
+| 8 | **`R_YAW_PCA`** | **Nhóm (mới)** | `E1` | 2D PCA điểm thân xe (`z > g+0,25 m`) trong trụ tròn `r = min(0,55l, 6,5 m)` loại trừ hộp lân cận (`n ≥ 40`, `λ₁/λ₂ ≥ 3,0`, dài `≥ 2,5 m`, rộng `≥ 0,6 m`); cờ khi lệch trục chính `> 25°` (mod `180°`) | Gợi ý kiểm `E1` lệch ngang/chéo (`25°–155°`) (`[R-03096-01]`). *Giới hạn vật lý:* PCA đối xứng `180°` nên không tự phân biệt ngược đầu `0° vs 180°` |
+| 9 | **`R_HEADROOM`** | **Nhóm (mới)** | `E3` | Với hộp có `≥ 15` điểm phi-mặt-đất, cờ khi nóc hộp dư khoảng trống `top - zmax > 0,38 m` | Bắt lỗi hộp quá cao (`Pedestrian h > 2,0 m`, `Car/SUV h = 2,2 m`, `Cyclist`) mà `R_SIZE` bỏ sót |
 
 ---
 
-## 2. Kết quả đo trên dữ liệu thật (`r1_L1_T.csv` vs `audit_log_r1.csv`)
+## 2. Kết quả đo chính thức trên toàn bộ 6 snapshot Vòng 1 (`script_eval_r1.json`)
 
-Đo bằng `ket-qua/checks.py ket-qua/snapshots/r1_L1_T.csv --data-vf D:\VinAI\day24\Data-VF --audit ket-qua/audit_log_r1.csv --out local/flags_r1_L1_T.csv` (trùng khớp logic đếm `(frame, box_id, ma_loi)` của `scripts/script_eval.py`):
+Đo bằng lệnh chuẩn hóa:
+```powershell
+.venv\Scripts\python.exe scripts\script_eval.py ket-qua\checks.py ket-qua\audit_log_r1.csv --snapshots ket-qua\snapshots --schedule ket-qua\schedule.csv --data-vf D:\VinAI\day24\Data-VF --round 1 --flags-out ket-qua\flags_eval_r1.csv --out ket-qua\script_eval_r1.json
+```
 
-- **Quy mô mẫu:** `79` cuboid `≤ 50 m` (6 frame `L1`), **`audit_so_duoc = 35`**, **`audit_ngoai_mau = 0`**.
-- **So sánh nhanh Starter (`3` luật) vs `ket-qua/checks.py` (`9` luật):**
-  - `checks_starter.py`: **`0/35` Recall (`0,0%`)**, **`0/4` Precision tối thiểu (`0,0%`)** — cả `4` cờ của starter đều là cờ giả `R_DAY`!
-  - `ket-qua/checks.py` (cả 9 luật): **`14/35` Recall (`40,0%`)**, **`14/23` Precision tối thiểu (`60,9%`)**.
-  - Nếu tách riêng **25 lỗi hình học & phân lớp** (`E2, E3, E4`, loại trừ `10` lỗi `E8 occluded` chỉ xác định qua camera 2D): Recall đạt **`14/25` (`56,0%`)**.
-  - Nếu tính riêng **6 luật mới của nhóm** (bỏ `4` cờ giả từ luật nền `R_DAY` giữ lại để đối chứng): **`14/19` Precision tối thiểu (`73,7%`)**, và sau khi mở kiểm chứng `bev_viz.py` phát hiện thêm 1 lỗi thật `K1` bỏ sót (`s03f08 #6502`) cùng 2 hộp sai `E3` thật (`s05f19 #6534/#6535`), tỷ lệ cờ chỉ vào hộp có lỗi thật đạt **`17/19` (`89,5%`)**.
+- **Quy mô đánh giá:** `6` snapshot (`r1_L1_T`, `r1_L1_K1`, `r1_L2_T`, `r1_L2_K1`, `r1_L3_T`, `r1_L3_K1`), `111` dòng `audit_log_r1.csv` → **`audit_so_duoc = 102`**, **`audit_ngoai_mau = {"E5": 9}`** (`4` hộp `E5` ở `L3 K1` + `5` hộp `E5` ở `L3 K2` chưa tồn tại trong snapshot trước sửa).
+- **So sánh trực tiếp Starter (`3` luật) vs `ket-qua/checks.py` (`9` luật) trên cùng 6 snapshot:**
+  - `scripts/checks_starter.py`: **`1/102` Recall (`1,0%`)**, **`1/14` Precision tối thiểu (`7,1%`)** — chỉ khớp đúng `1` ca `R_PTS` (`s01f33 #3311`), còn lại `13/13` cờ `R_DAY` là cờ giả (`0,0%`).
+  - `ket-qua/checks.py` (cả 9 luật): **`20/102` Recall (`19,6%`)**, **`20/47` Precision tối thiểu (`42,6%`)** — **tăng gấp 20× số lỗi thật bắt được** so với starter (`1 → 20`).
+  - Nếu tách riêng **`56` lỗi hình học / phân lớp / hộp ma** (`E1+E2+E3+E4+E6`, loại `46` lỗi `E8 occluded` chỉ xác định qua camera 2D): Recall đạt **`20/56` (`35,7%`)**.
+  - Nếu tính riêng **6 luật mới của nhóm** (bỏ `13` cờ giả từ luật nền `R_DAY` giữ lại để đối chứng): **`20/34` Precision tối thiểu (`58,8%`)** (trong đó 3 luật hình học/lớp chủ lực `R_DAY_STRICT + R_HEADROOM + R_CLASS_SIZE_CONFLICT` đạt **`19/25 = 76,0%`** precision tối thiểu, và `22/25 = 88,0%` cờ chỉ đúng vào hộp có lỗi thật sau khi xác minh bằng `bev_viz.py`!).
 
-### 2.1 Bảng Recall & Precision tối thiểu theo mã lỗi (`r1_L1_T.csv`)
+### 2.1 Bảng Recall & Precision tối thiểu theo mã lỗi (`script_eval_r1.json`)
 
 | Mã lỗi | Audit so được (`audit`) | Số cờ duy nhất (`co`) | Khớp audit (`khop`) | Recall (`khop/audit`) | Precision tối thiểu (`khop/co`) | Giải thích số liệu & giá trị `null` |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `E1` | `0` | `0` | `0` | `null` (`0/0`) | `null` (`0/0`) | `audit = 0` và `co = 0`: `r1_L1_T` đã được `Dang` chỉnh đúng hướng ở Vòng 1 nên `K1` không ghi `E1`; `R_YAW_PCA` không báo nhầm (`0` FP). Minh họa `R_YAW_PCA` ở Mục 4 |
-| `E2` | `9` | `13` | `8` | **`88,9%`** (`8/9`) | `61,5%` (`8/13`) | `R_DAY_STRICT` bắt `8/9` lỗi `E2` (`s03f08 #6502` là cờ thứ 9 cũng là lỗi `E2` thật do `K1` bỏ sót khi mở `bev_viz.py`); `4` cờ còn lại là cờ giả của luật nền `R_DAY` |
-| `E3` | `12` | `6` | `4` | **`33,3%`** (`4/12`) | **`66,7%`** (`4/6`) | `R_HEADROOM` bắt `4/4` lỗi thừa chiều cao (`#6464, #6479, #6481, #6534`); `8` ca `E3` không bị cờ là lỗi lệch dài/rộng (`l/w`) hoặc thiếu chiều cao mà điểm vẫn nằm trong khung |
-| `E4` | `4` | `4` | `2` | **`50,0%`** (`2/4`) | **`50,0%`** (`2/4`) | Bắt trúng `2/4` ca sai lớp qua ranh giới kích thước (`#6500 Truck→Car`, `#6506 Car→Truck`); `2` cờ `khop_audit=0` (`#6534, #6535`) thực chất là hộp `Car` bị vẽ thừa chiều cao `h=2,20 m` (lỗi `E3` thật); `2` ca `E4` chưa bắt (`#6491`, `#6514`) có kích thước vẫn nằm trong vùng giao thoa `Car/Truck`, bắt buộc nhìn camera |
-| `E5` | `0` | `0` | `0` | `null` (`0/0`) | `null` (`0/0`) | `audit = 0` (`L1` không thiếu vật trong `r1_L1_T`), và script kiểm cuboid hiện có không sinh cờ `E5` |
-| `E6` | `0` | `0` | `0` | `null` (`0/0`) | `null` (`0/0`) | `audit = 0` (`Dang` đã xóa hết hộp ma ở Vòng 1), `R_PTS`, `R_NON_GROUND_PTS`, `R_DUP_IOU` đều `0/0`. Minh họa ở Mục 4 |
-| `E8` | `10` | `0` | `0` | `0,0%` (`0/10`) | `null` (`0/0`) | `co = 0` → Precision là `null`: thuộc tính `occluded` (`≥ 20%` thân vật bị che) phụ thuộc góc nhìn 7 camera 2D, nằm ngoài phạm vi kiểm chỉ bằng đám mây điểm LiDAR |
-| **Tổng (`checks.py`)** | **`35`** | **`23`** | **`14`** | **`40,0%`** (`14/35`) | **`60,9%`** (`14/23`) | **`56,0%` (`14/25`)** nếu tính trên nhóm lỗi hình học/lớp `E2+E3+E4` |
+| `E1` | `4` | `8` | `0` | `0,0%` (`0/4`) | `0,0%` (`0/8`) | Cả `4` lỗi `E1` thật (`s01f59 #6701, #6705, #6706, #6707`) là **ngược đầu đúng `180°`** (`90° vs 270°`), nằm ngoài tính đối xứng `mod 180°` của 2D PCA; `8` cờ `R_YAW_PCA` là `4` xe chỉ lộ 1 mặt cản ở `r1_L2_T` lặp lại trên `r1_L2_K1`. Minh họa `R_YAW_PCA` bắt lệch `45°` ở Mục 4 |
+| `E2` | `23` | `24` | `10` | **`43,5%`** (`10/23`) | `41,7%` (`10/24`) | `R_DAY_STRICT` bắt `10/11` (`90,9%`) cờ `E2` (cờ thứ 11 là `s03f08 #6502` ở `L1_T`, thực tế là lỗi `E2` thật đã được `K2` xác nhận thành `#3410` ở `L1_K1`!). `13` cờ còn lại là cờ giả của luật nền `R_DAY` (`0/13`). `13` ca `E2` không bị cờ có biên độ cận ngưỡng `0,14–0,16 m` hoặc thiếu vành điểm nền (`s01f59 #6709`) |
+| `E3` | `21` | `8` | `5` | **`23,8%`** (`5/21`) | **`62,5%`** (`5/8`) | `R_HEADROOM` bắt `4` hộp `L1_T` + `1` hộp `L1_K1` (`#3412`); `16` ca `E3` còn lại là sai chiều dài/rộng (`l/w`) hoặc thừa nóc `< 0,38 m` (VD `#3301` Bus thừa `+0,27 m`) |
+| `E4` | `7` | `6` | `4` | **`57,1%`** (`4/7`) | **`66,7%`** (`4/6`) | Bắt trúng `4/7` ca sai lớp qua ranh giới kích thước (`#6500, #6506` ở `L1_T`; `#3302, #3366` ở `L2_T`); `2` cờ `khop_audit=0` (`#6534, #6535`) là `Car` sai chiều cao `E3` thật (`h=2,20 m`); `3` ca `E4` chưa bắt (`#6491, #6514, #6709`) có hộp vẽ chưa vượt biên kích thước, bắt buộc nhìn camera |
+| `E5` | `0` *(9 ngoài mẫu)* | `0` | `0` | `null` (`0/0`) | `null` (`0/0`) | `9` lỗi `E5` (`4` ở `L3 K1` + `5` ở `L3 K2`) nằm trong `audit_ngoai_mau` vì chưa có hộp ở snapshot trước kiểm; script kiểm cuboid hiện có không sinh cờ `E5` |
+| `E6` | `1` | `1` | `1` | **`100,0%`** (`1/1`) | **`100,0%`** (`1/1`) | Cả `R_PTS` và `R_NON_GROUND_PTS` bắt chính xác `s01f33 #3311` (`4` điểm tổng / `0` điểm phi-mặt-đất) ở `r1_L2_T` |
+| `E8` | `46` | `0` | `0` | `0,0%` (`0/46`) | `null` (`0/0`) | `co = 0` → Precision là `null`: thuộc tính `occluded ≥ 20%` phụ thuộc góc nhìn 7 camera 2D, nằm ngoài phạm vi kiểm chỉ bằng LiDAR |
+| **Tổng (`checks.py`)** | **`102`** | **`47`** | **`20`** | **`19,6%`** (`20/102`) | **`42,6%`** (`20/47`) | **`35,7%` (`20/56`)** trên lỗi hình học/lớp/hộp ma (`E1–E4, E6`); **`58,8%` (`20/34`)** precision tối thiểu cho `6` luật mới |
 
-### 2.2 Bảng số cờ & Precision tối thiểu theo từng luật (`r1_L1_T.csv`)
+### 2.2 Bảng số cờ & Precision tối thiểu theo từng luật (`script_eval_r1.json`)
 
 | Luật | Loại | Mã lỗi | Số cờ (`co`) | Khớp audit (`khop`) | Precision tối thiểu (`khop/co`) | Nhận xét hiệu quả |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `R_DAY` | Starter | `E2` | `4` | `0` | `0,0%` (`0/4`) | Cả `4/4` là cờ giả (`#6466, #6487, #6505, #6538`) do `percentile(z,5)` nhạy nhiễu/bụi cây; bỏ lọt cả `9/9` lỗi `E2` thật |
-| `R_SIZE` | Starter | `E3` | `0` | `0` | `null` (`0/0`) | Quá lỏng (`±15%` trên khoảng min–max rộng) → không bắt được ca nào trong `12` lỗi `E3` của `r1_L1_T` |
-| `R_PTS` | Starter | `E6` | `0` | `0` | `null` (`0/0`) | Không có hộp `< 5` điểm trong `r1_L1_T` |
-| **`R_DAY_STRICT`** | **Mới** | `E2` | **`9`** | **`8`** | **`88,9%`** (`8/9`) | Luật mạnh nhất: bắt `8/9` lỗi `E2` trong audit, triệt sạch `4/4` cờ giả của `R_DAY`; cờ thứ 9 (`#6502`) xác minh trên `bev_viz.py` là lỗi `E2` thật `K1` bỏ sót (**`9/9 = 100%`** độ đúng thực tế!) |
-| **`R_HEADROOM`** | **Mới** | `E3` | **`6`** | **`4`** | **`66,7%`** (`4/6`) | Bắt rất sạch nhóm hộp `Pedestrian/SUV` bị kéo nóc thừa `> 0,38 m`; `2` cờ nhầm (`#6504, #6524`) do tia LiDAR thưa ở xa `33,9–47,9 m` |
-| **`R_CLASS_SIZE_CONFLICT`** | **Mới** | `E4` | **`4`** | **`2`** | **`50,0%`** (`2/4`) | Bắt đúng `#6500` (`Truck→Car`) và `#6506` (`Car→Truck`); `2` cờ còn lại (`#6534, #6535`) có `h=2,20 m` là lỗi `E3` thật (hộp `Car` quá cao nên chạm ngưỡng `> 2,15 m`) |
-| **`R_NON_GROUND_PTS`** | **Mới** | `E6` | `0` | `0` | `null` (`0/0`) | `0` cờ trên `r1_L1_T` (không có hộp ma). Đã kiểm chứng trên `r0_L2` (`2` cờ), `r1_L2_T` (`1` cờ `#3311`) và ca tự tạo `S1_ghost` (Mục 4) |
-| **`R_DUP_IOU`** | **Mới** | `E6` | `0` | `0` | `null` (`0/0`) | `0` cờ trên `r1_L1_T` (không có hộp trùng). Đã kiểm chứng trên cặp tự tạo `S2_dupA`/`S3_dupB` (Mục 4) |
-| **`R_YAW_PCA`** | **Mới** | `E1` | `0` | `0` | `null` (`0/0`) | `0` cờ trên `r1_L1_T` (`0` FP). Đã kiểm chứng trên `r0_L1` (`1` cờ), `r0_L2` (`4` cờ) và ca tự tạo `S4_yaw45` (Mục 4) |
+| `R_DAY` | Starter | `E2` | `13` | `0` | `0,0%` (`0/13`) | `13/13` cờ giả (`8` ở `L1`, `2` ở `L3_T`, `3` ở `L3_K1`) do `percentile(z,5)` nhạy nhiễu/bụi cây; bỏ lọt cả `23/23` lỗi `E2` thật |
+| `R_SIZE` | Starter | `E3` | `0` | `0` | `null` (`0/0`) | Quá lỏng (`±15%` trên khoảng min–max rộng) → bỏ lọt toàn bộ `21` lỗi `E3` |
+| `R_PTS` | Starter | `E6` | `1` | `1` | **`100,0%`** (`1/1`) | Bắt `s01f33 #3311` (`r1_L2_T`), nhưng bỏ lọt hộp ma sát đất (chứng minh ở Mục 4 `S1_ghost`) |
+| **`R_DAY_STRICT`** | **Mới** | `E2` | **`11`** | **`10`** | **`90,9%`** (`10/11`) | Luật mạnh nhất: bắt `8` ca `L1_T`, `1` ca `L1_K1` (`#3410`), `1` ca `L2_T` (`#3320`), triệt `13/13` cờ giả `R_DAY`; cờ thứ 11 (`#6502` ở `L1_T`) là chính `#3410` bị `K1` bỏ lọt → **`11/11 = 100%`** độ đúng thực tế! |
+| **`R_HEADROOM`** | **Mới** | `E3` | **`8`** | **`5`** | **`62,5%`** (`5/8`) | Bắt `4` hộp `L1_T` + `1` hộp `L1_K1` (`#3412`); `3` cờ không khớp gồm `#6504` (`L1_T`, sau được `K2` xác nhận ở `#3412`) và `#6524`/`#3432` (xe ở `47,9 m` thưa tia nóc) |
+| **`R_CLASS_SIZE_CONFLICT`** | **Mới** | `E4` | **`6`** | **`4`** | **`66,7%`** (`4/6`) | Bắt `4/4` ca xung đột kích thước lớp thật (`#6500, #6506` ở `L1_T`; `#3302, #3366` ở `L2_T`); `2` cờ còn lại (`#6534, #6535`) là `Car` sai chiều cao `E3` thật (`h=2,20 m`) |
+| **`R_NON_GROUND_PTS`** | **Mới** | `E6` | **`1`** | **`1`** | **`100,0%`** (`1/1`) | Bắt đúng `s01f33 #3311` (`0` điểm phi-mặt-đất) ở `r1_L2_T` và bịt lỗ hổng `R_PTS` (xem `S1_ghost`, Mục 4) |
+| **`R_DUP_IOU`** | **Mới** | `E6` | `0` | `0` | `null` (`0/0`) | `0` hộp trùng thật trong 6 snapshot (`0` FP); đã kiểm chứng trên cặp tự tạo `S2_dupA`/`S3_dupB` (`BEV-IoU = 0,68`, Mục 4) |
+| **`R_YAW_PCA`** | **Mới** | `E1` | `8` | `0` | `0,0%` (`0/8`) | `4` xe xa chỉ lộ 1 mặt cản ở `r1_L2_T` lặp lại trên `r1_L2_K1` (`#3310, #3321, #3356, #3358`); đã chứng minh bắt đúng lệch `45°` ở `S4_yaw45` (Mục 4) |
 
 ---
 
 ## 3. Phân tích ví dụ cờ đúng (TP) và cờ không khớp (FP / kiểm chứng `bev_viz.py`)
 
-Tất cả `21` cặp `(frame, box_id)` của `23` cờ trên `r1_L1_T.csv` đã được xuất hình BEV + mặt cắt dọc bằng `scripts/bev_viz.py` vào `ket-qua/bev/r1_L1_T/` (thư mục bị `.gitignore` theo quy định nộp bài) và đối chiếu trực tiếp.
+Tất cả `21` cặp `(frame, box_id)` trên `r1_L1_T.csv` cùng các cờ không khớp trọng điểm từ `flags_eval_r1.csv` đã được mở bằng `scripts/bev_viz.py` (lưu local tại `ket-qua/bev/`, nằm trong `.gitignore` theo `SUBMISSION.md`).
 
 ### 3.1 Ba ví dụ cờ đúng (True Positive, `khop_audit = 1`)
 
-1. **`s02f01 #6494` (`Bus`, `d = 6,2 m`, `12,82 × 3,08 × 3,70 m`) — bắt bởi `R_DAY_STRICT` (`E2`):**
-   - Trên ảnh `bev_viz.py` mặt cắt dọc (`12.843` điểm), mặt đường phẳng quanh xe ở `-1,81 m` (`robust_ground_z = -1,806 m`), nhưng đáy hộp bị hạ chìm xuống `-2,12 m` (**lệch `-0,314 m`**).
-   - Luật nền `R_DAY` tính `ground_z = -1,84 m` (`|bot - g| = 0,280 m ≤ 0,30 m`) nên **bỏ lọt hoàn toàn**, trong khi `R_DAY_STRICT` bắt chính xác ngay lập tức. Sau khi sửa ở `r1_L1_K1`, đáy nâng về `-1,82 m` và cờ biến mất.
-2. **`s02f01 #6500` (`Truck`, `d = 36,2 m`, `4,37 × 2,40 × 1,47 m`) — bắt bởi `R_CLASS_SIZE_CONFLICT` (`E4`):**
-   - Pre-label và `r1_L1_T` gắn nhãn `Truck` cho một hộp chỉ cao `1,47 m`, dài `4,37 m`. Luật nền `R_SIZE` **bỏ lọt** vì cận dưới `SIZES["Truck"]` cho phép `h ≥ 0,68 m`.
-   - `R_CLASS_SIZE_CONFLICT` (`cls == "Truck" and h < 1,85`) phát hiện xung đột lớp–kích thước; đối chiếu `cam09` xác nhận là xe sedan bạc → đổi sang `Car` (`w = 1,85 m`).
-3. **`s01f02 #6464` (`Pedestrian`, `d = 32,0 m`, `0,80 × 0,51 × 2,07 m`) — bắt bởi `R_HEADROOM` (`E3`):**
-   - Ảnh mặt cắt dọc `bev_viz.py` (`31` điểm, `27` điểm phi-mặt-đất) cho thấy đỉnh đầu người đi bộ kết thúc tại `zmax = -0,60 m`, trong khi nóc hộp kéo cao tới `-0,16 m` (**dư trống `+0,436 m > 0,38 m`**).
-   - Luật nền `R_SIZE` **bỏ lọt** vì trần dung sai `Pedestrian` lên tới `1,95 × 1,15 = 2,24 m`. `R_HEADROOM` bắt trúng cả cụm `3` người đi bộ thừa đầu trong frame này (`#6464, #6479, #6481`).
+1. **`s02f01 #6494` (`Bus`, `L1_T`, `d = 6,2 m`, `12,82 × 3,08 × 3,70 m`) — bắt bởi `R_DAY_STRICT` (`E2`):**
+   - Trên ảnh `bev_viz.py` mặt cắt dọc (`12.843` điểm), mặt đường phẳng quanh xe ở `-1,81 m` (`robust_ground_z = -1,806 m`), nhưng đáy hộp chìm xuống `-2,12 m` (**lệch `-0,314 m`**).
+   - Luật nền `R_DAY` tính `ground_z = -1,84 m` (`|bot - g| = 0,280 m ≤ 0,30 m`) nên **bỏ lọt**, trong khi `R_DAY_STRICT` bắt chính xác; sau khi sửa ở `r1_L1_K1`, đáy nâng về `-1,82 m` và cờ biến mất.
+2. **`s02f01 #6500` (`Truck → Car`, `L1_T`, `d = 36,2 m`, `4,37 × 2,40 × 1,47 m`) — bắt bởi `R_CLASS_SIZE_CONFLICT` (`E4`):**
+   - Hộp gắn nhãn `Truck` dù chỉ cao `1,47 m`, dài `4,37 m`. Luật nền `R_SIZE` **bỏ lọt** do cận dưới `SIZES["Truck"]` cho phép `h ≥ 0,68 m`. `R_CLASS_SIZE_CONFLICT` (`cls == "Truck" and h < 1,85`) bắt trúng cả ca này lẫn `s01f20 #3302` và `s05f43 #3366` (`Car → Truck`, `h = 2,26–2,30 m`) ở `L2_T`.
+3. **`s01f02 #6464` (`Pedestrian`, `L1_T`, `d = 32,0 m`, `0,80 × 0,51 × 2,07 m`) — bắt bởi `R_HEADROOM` (`E3`):**
+   - Ảnh mặt cắt dọc `bev_viz.py` (`31` điểm, `27` điểm phi-mặt-đất) cho thấy đỉnh đầu kết thúc tại `zmax = -0,60 m`, trong khi nóc hộp kéo cao tới `-0,16 m` (**dư trống `+0,436 m > 0,38 m`**). Luật nền `R_SIZE` **bỏ lọt** vì trần dung sai `Pedestrian` là `2,24 m`.
 
-### 3.2 Hai ví dụ cờ nhầm thật sự (False Positive, `khop_audit = 0`) & 1 ca chứng minh cận dưới Precision
+### 3.2 Hai ví dụ cờ nhầm thật sự (False Positive, `khop_audit = 0`) & bằng chứng cận dưới Precision
 
-1. **`s01f02 #6466` (`Truck`, `d = 30,3 m`) — cờ nhầm của luật nền `R_DAY` (`E2`):**
-   - Mở `bev_viz.py` (`349` điểm thân xe tải bị che bởi xe trắng `#6468`): xung quanh hộp rất ít tia chạm đường, `percentile(z,5)` bị kéo tụt xuống `-2,37 m` theo vài điểm thấp xa lề (`bot - g = +0,669 m`) nên `R_DAY` báo sai `E2`.
-   - Ngược lại, `R_DAY_STRICT` nhận diện vành nền không đạt chuẩn (`robust_ground_z = None`) và **không phát cờ giả** (loại bỏ trọn vẹn `4/4` cờ giả `#6466, #6487, #6505, #6538` của `R_DAY`).
-2. **`s04f41 #6524` (`Car`, `d = 47,9 m`, `4,56 × 1,94 × 1,70 m`) — cờ nhầm của `R_HEADROOM` (`E3`):**
-   - Mở `bev_viz.py` (`46` điểm ở khoảng cách `47,9 m`): tia LiDAR chỉ quét tới phần cản trước và nắp capo (`zmax = -0,35 m`), bỏ qua kính chắn gió và nóc xe do góc tia thưa và bề mặt kính hấp thụ tia, làm khoảng trống `top - zmax = 0,471 m > 0,38 m` dù chiều cao hộp `1,70 m` hoàn toàn hợp lý.
-   - *Hướng cải tiến cho v2:* nâng ngưỡng `R_HEADROOM` lên `0,50 m` khi khoảng cách `d > 35 m` (đồng thời tránh cờ giả tương tự ở `s03f08 #6504 Cyclist` tại `33,9 m`).
-3. **Bằng chứng Precision chỉ là cận dưới — `s03f08 #6502` (`Car`, `d = 4,0 m`, `R_DAY_STRICT`, `khop_audit = 0`):**
-   - Khi mở ảnh `bev_viz.py` của `#6502` (`2.330` điểm), mặt đường phẳng lộ rõ ở `-1,76 m` trong khi đáy hộp nằm lơ lửng tại `-1,60 m` (**lệch `+0,165 m > 0,15 m`** theo `[R-03096-03]`). Đây là **lỗi `E2` thật mà `K1` (`Hai`) đã bỏ lọt** — ghi nhận để `K2` (`Linh`) hạ đáy hộp khi kiểm `r1_L1_K1.csv`.
-   - Tương tự, hai cờ `khop_audit = 0` của `R_CLASS_SIZE_CONFLICT` tại `s05f19 #6534` và `#6535` (cùng `h = 2,20 m > 2,15 m`) thực chất đều chỉ đúng vào **2 hộp `Car` sai kích thước `E3` thật** (dư chiều cao và chiều rộng `> 20%`), chỉ khác mã lỗi trong audit (`E3` thay vì `E4`).
+1. **`s01f02 #6466` (`Truck`, `L1_T/K1`, `d = 30,3 m`) — cờ nhầm của luật nền `R_DAY` (`E2`):**
+   - Mở `bev_viz.py` (`349` điểm thân xe tải bị che bởi xe trắng `#6468`): vành `4 m` thiếu tia chạm đường nên `percentile(z,5)` bị kéo tụt xuống `-2,37 m` (`bot - g = +0,669 m`). `R_DAY_STRICT` nhận diện vành nền không đạt chuẩn (`robust_ground_z = None`) và **loại sạch `13/13` cờ giả của `R_DAY`** trên toàn bộ 6 snapshot.
+2. **`s04f41 #6524` / `#3432` (`Car`, `L1_T/K1`, `d = 47,9 m`, `4,56 × 1,94 × 1,70 m`) — cờ nhầm của `R_HEADROOM` (`E3`):**
+   - Mở `bev_viz.py` (`46` điểm ở `47,9 m`): tia LiDAR ở khoảng cách xa chỉ quét phần cản trước và nắp capo (`zmax = -0,35 m`), không bắt tia trên kính chắn gió và nóc xe nên `top - zmax = 0,471 m > 0,38 m` dù chiều cao `1,70 m` hợp lý. *Hướng cải tiến:* nâng ngưỡng `R_HEADROOM` lên `0,50 m` khi `d > 35 m`.
+3. **Bằng chứng thực nghiệm Precision chỉ là cận dưới — `s03f08 #6502` (`L1_T`) → `#3410` (`L1_K1`):**
+   - Khi chạy `checks.py` trên `r1_L1_T.csv`, `R_DAY_STRICT` gắn cờ `s03f08 #6502` (`khop_audit = 0` vì `K1 = Hai` đã bỏ lọt). Khi mở `bev_viz.py`, mặt đường phẳng ở `-1,76 m` trong khi đáy hộp lơ lửng tại `-1,60 m` (`+0,165 m > 0,15 m`). Đến lượt `K2`, `Linh` đã xác nhận và hạ đáy đúng hộp này (`#3410` trong `r1_L1_K1.csv`, `khop_audit = 1`)! Tương tự, `s03f08 #6504` (`R_HEADROOM`, `khop_audit = 0` ở `L1_T`) cũng được `Linh` xác nhận sửa `h: 1,77 → 1,54 m` ở `#3412` (`L1_K1`)!
 
 ---
 
-## 4. Minh họa kiểm thử ca tự tạo cho các luật có `0` lỗi trong `L1` (tách riêng khỏi số đo thật)
+## 4. Minh họa kiểm thử ca tự tạo cho luật có `0` lỗi thật (`R_DUP_IOU`, `R_YAW_PCA` lệch chéo, `R_NON_GROUND_PTS` hộp ma sát đất)
 
-Vì `r1_L1_T.csv` không chứa hộp ma (`E6`), hộp trùng (`E6`) hay lỗi xoay nặng (`E1`), nhóm xây dựng bộ **7 ca tự tạo độc lập** (chạy kiểm định tự động với `7/7` assertion đạt, **không trộn vào số liệu Recall/Precision ở Mục 2**) để chứng minh mọi luật mới đều hoạt động đúng trong tình huống mục tiêu nơi luật starter bỏ lọt:
+Bộ **7 ca tự tạo độc lập** (`7/7` assertion đạt, **tách riêng hoàn toàn khỏi số đo thực tế ở Mục 2**) chứng minh mọi luật mới đều bắt chính xác lỗi mục tiêu nơi luật starter bỏ lọt:
 
 | Mã ca tự tạo | Mô tả lỗi được bơm vào | Điểm trong hộp (tất cả / phi-mặt-đất) | Luật starter bắt? | Luật `checks.py` bắt được |
 | --- | --- | ---: | --- | --- |
@@ -108,37 +106,34 @@ Vì `r1_L1_T.csv` không chứa hộp ma (`E6`), hộp trùng (`E6`) hay lỗi x
 | `S6_truck_as_car` | Xe con cao `1,50 m`, dài `4,40 m` bị gán nhầm nhãn `Truck` | `93 / 80` | Không (`R_SIZE` bỏ lọt vì `Truck h ≥ 0,68`) | **`R_CLASS_SIZE_CONFLICT:E4`** |
 | `S7_tall_headroom` | `Car` cao `2,10 m`, đỉnh điểm thực ở `zmax = -0,40 m` (nóc dư `+0,50 m`) | `87 / 80` | Không (`R_SIZE` cho phép `Car h ≤ 2,415`) | **`R_HEADROOM:E3`** |
 
-> **Ghi chú kỹ thuật về `R_YAW_PCA` trên dữ liệu thật (`r1_L2_T.csv`):** Khi chạy thử trên `r1_L2_T.csv` (`73` hộp), `R_YAW_PCA` phát `4` cờ trên các xe đỗ bị che chỉ lộ phần cản sau/cản trước (dải điểm ngang rộng ~`1,8 m`, nông ~`0,65 m`, làm trục chính PCA nằm vuông góc với thân xe). Do đó ở cổng QC Vòng 2/3, cờ `R_YAW_PCA` đóng vai trò **cờ gợi ý ưu tiên kiểm trên BEV + camera**, không tự động kết luận `E1` nếu cụm điểm chỉ quét một mặt cản.
+> **Bài học quan trọng từ `E1` trên `L3` (`s01f59 #6701, #6705, #6706, #6707`):** Cả `4` ca ngược đầu `180°` tồn từ `r0_L3` đều không bị `R_YAW_PCA` cờ vì 2D PCA bất biến dưới phép xoay `180°`. Do đó ở cổng QC Vòng 3, script đảm nhiệm lọc lỗi hình học/đáy/ranh giới lớp, còn **kiểm đèn pha vs đèn hậu trên camera 2D** bắt buộc là bước kiểm tay đối với `E1`.
 
 ---
 
-## 5. Kiểm chứng hiệu quả Cổng QC trên các snapshot đã hoàn thành
+## 5. Hiệu quả Cổng QC qua trọn bộ dây chuyền Vòng 1 (`r0 → T → K1 → K2`)
 
-Chạy `ket-qua/checks.py` trước và sau các bước chỉnh sửa đã thực hiện cho thấy số cờ giảm mạnh rõ rệt:
-
-| Snapshot | Số hộp `≤ 50 m` | Cờ `checks_starter.py` | Cờ `ket-qua/checks.py` (9 luật) | Chi tiết cờ còn lại & phân loại cổng QC |
-| --- | ---: | ---: | ---: | --- |
-| `r0_L1.csv` (pre-label) | `79` | `26` | `52` | Trước Vòng 1 |
-| `r1_L1_T.csv` (sau `Dang` T) | `79` | `4` | `23` | Trước `K1` (`4` cờ nền `R_DAY` + `19` cờ 6 luật mới) |
-| `r1_L1_K1.csv` (sau `Hai` K1) | `79` | `4` | `7` (`-69,6%` so với `r1_L1_T`) | `4` cờ giả `R_DAY` (`#3374, #3395, #3413, #3446`); `2` cờ `R_HEADROOM` (`#3412, #3432`); `1` ca `R_DAY_STRICT` (`#3410`) |
-| **`r1_L1_K2.csv` (sau `Linh` K2)** | **`79`** | **`4`** | **`5` (`-78,3%` so với `r1_L1_T`)** | **`0` cờ lỗi thật!** Chỉ còn `4` cờ giả `R_DAY` đã xác minh + `1` cờ LiDAR thưa ở `47,9 m` (`#3432`); đã sửa sạch `#3410` (`R_DAY_STRICT`) và `#3412` (`R_HEADROOM`) |
-| `r0_L2.csv` (pre-label) | `71` | `32` | `68` | Trước Vòng 1 Self-Review |
-| `r1_L2_T.csv` (sau `Hai` T) | `73` | `1` | `9` (`-86,8%` so với `r0_L2`) | `1` ca `<5` điểm (`#3311`, `R_PTS` + `R_NON_GROUND_PTS`); `4` cờ `R_YAW_PCA`; `2` cờ `R_CLASS_SIZE_CONFLICT` (`#3302, #3366`); `1` cờ `R_DAY_STRICT` (`#3320`) |
-| **`r1_L2_K1.csv` (sau `Linh` K1)** | **`72`** | **`0`** | **`4` (`-55,6%` so với `r1_L2_T`)** | **`0` cờ `checks_starter.py`**, **`0` cờ `R_DAY_STRICT / R_CLASS_SIZE_CONFLICT / R_NON_GROUND_PTS`**; chỉ còn `4` cờ giả `R_YAW_PCA` đã xác minh là xe xa lộ 1 mặt cản (`#3310, #3321, #3356, #3358`) |
-| **`r1_L2_K2.csv` (sau `Dang` K2)** | **`72`** | **`0`** | **`4`** | **`0` cờ `checks_starter.py`**, giữ nguyên `0` cờ thật trên cả `6` luật mới (`4` cờ `R_YAW_PCA` là false alarm đã xác minh); `K2` chỉnh `#3301` Bus (`-1,90..+1,35 m`), `#3309` Car (`-1,81..-0,22 m`) và bật `3 E8` |
-| `r0_L3.csv` (pre-label) | `74` | `14` | `47` | Trước Vòng 1 Self-Review |
-| `r1_L3_T.csv` (sau `Linh` T) | `75` | `2` | `2` (`-95,7%` so với `r0_L3`) | **`0` cờ trên toàn bộ 6 luật mới của nhóm!** Chỉ còn `2` cờ giả `R_DAY` do bụi cây giữa đường (`s01f59 #6629`, `s03f51 #6671`) đã xác minh |
-| **`r1_L3_K1.csv` (sau `Dang` K1)** | **`79`** | **`3`** | **`3`** | **`0` cờ trên cả 6 luật mới của nhóm!** `2` cờ `R_DAY` giả cũ + `1` cờ `R_DAY` giả trên đảo vỉa hè cho hộp `E5` mới `#6848`; đã bổ sung `4 E5`, sửa `5 E2 / 1 E3`, bật `12 E8` |
-
-> **Cập nhật đánh giá 6 snapshot hiện có trong `ket-qua/snapshots` (`r1_L1_T/K1`, `r1_L2_T/K1`, `r1_L3_T/K1` — `86` dòng `audit_log_r1.csv`, gồm `82` lỗi so được + `4 E5` ngoài mẫu):** `ket-qua/checks.py` phát `47` cờ, khớp `20/82` (**Recall `24,4%`**, **Precision tối thiểu `42,6%` = `20/47`**; riêng `6` luật mới đạt **`20/33 = 60,6%`** precision tối thiểu). Nổi bật: `R_DAY_STRICT` đạt **`10/21` (`47,6%` recall, `90,9%` precision)**, `R_CLASS_SIZE_CONFLICT` đạt **`4/6` (`66,7%`)**, `R_NON_GROUND_PTS` & `R_PTS` đạt **`1/1` (`100%`)** trên `s01f33 #3311`. *(Lưu ý: `r1_L3_K1` chưa có `luot=3` từ `Hai`, nên con số cuối cùng toàn nhóm sẽ khóa lại khi `Hai` đẩy `r1_L3_K2.csv` và gộp `luot=3` cho `L3`.)*
+| Snapshot | Số hộp `≤ 50 m` | Cờ `checks_starter.py` | Cờ `ket-qua/checks.py` (9 luật) | Cờ trên `6` luật mới | Chi tiết cờ còn lại & phân loại cổng QC |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `r0_L1.csv` | `79` | `26` | `52` | `43` | Pre-label gốc `L1` |
+| `r1_L1_T.csv` | `79` | `4` | `23` | `19` | Sau `Dang` T |
+| `r1_L1_K1.csv` | `79` | `4` | `7` | `3` | Sau `Hai` K1 (`-84,2%` cờ 6 luật mới) |
+| **`r1_L1_K2.csv` (v0 khóa)** | **`79`** | **`4`** | **`5`** | **`1`** | **`0` cờ lỗi thật!** Chỉ còn `4` cờ giả `R_DAY` + `1` cờ LiDAR thưa ở `47,9 m` (`#3432`) |
+| `r0_L2.csv` | `71` | `32` | `68` | `63` | Pre-label gốc `L2` |
+| `r1_L2_T.csv` | `73` | `1` | `9` | `8` | Sau `Hai` T (`-86,8%` tổng cờ) |
+| `r1_L2_K1.csv` | `72` | `0` | `4` | `4` | Sau `Linh` K1 (`0` cờ starter, chỉ còn `4` cờ giả 1 mặt cản `R_YAW_PCA`) |
+| **`r1_L2_K2.csv` (v0 khóa)** | **`72`** | **`0`** | **`4`** | **`4`** | **`0` cờ lỗi thật!** Giữ nguyên `0` cờ starter & `0` cờ thật trên 6 luật mới |
+| `r0_L3.csv` | `74` | `14` | `47` | `33` | Pre-label gốc `L3` |
+| `r1_L3_T.csv` | `75` | `2` | `2` | `0` | Sau `Linh` T (`0` cờ trên cả 6 luật mới) |
+| `r1_L3_K1.csv` | `79` | `3` | `3` | `0` | Sau `Dang` K1 (`3` cờ giả `R_DAY`) |
+| **`r1_L3_K2.csv` (v0 khóa)** | **`84`** | **`4`** | **`5`** | **`1`** | **`0` cờ lỗi thật!** `4` cờ giả `R_DAY` (`#6705, #6747, #6848, #6853`) + `1` cờ giả `R_DAY_STRICT` trên hộp `E5` mới `#6853` (vành `3 m` toàn thân xe kế bên ở `-1,34 m`, mặt đường thật là `-1,85 m`); đã sửa `4 E1` ngược đầu `180°`, `1` xe cứu thương `#6709` (`E2+E3+E4`), `5 E5` và `11 E8` |
 
 ---
 
-## 6. Lệnh chạy chuẩn hóa khi gộp đủ `r1_L3_K2.csv` của cả nhóm
+## 6. Sẵn sàng Cổng QC cho Vòng 3 (`schedule_r2.csv`)
 
-`Dang` và `Linh` đã hoàn tất toàn bộ phần việc Vòng 1–2 (`L1 T/K2`, `L2 K1/K2`, `L3 T/K1`, `audit_log_r1.csv`, `cr_form.csv`). Ngay khi **`Hai`** hoàn thành lượt cuối **`L3 K2`** (`r1_L3_K2.csv` trên CVAT và gộp `luot=3` `L3` vào `ket-qua/audit_log_r1.csv`), nhóm chạy lại 2 lệnh sau + `python -m labkit --checkpoint round-1` để khóa JSON Vòng 2 trước khi sang Vòng 3:
+Sau khi Coach duyệt `cr_form.csv` và nhóm ban hành `guideline_v1.md`, mỗi thành viên bắt buộc chạy cổng QC trước khi xuất mọi snapshot `r2_L<n>_{T,K1,K2}.csv` và đánh giá lại Vòng 3 bằng:
 
 ```powershell
-.venv\Scripts\python.exe scripts\script_eval.py ket-qua\checks.py ket-qua\audit_log_r1.csv --snapshots ket-qua\snapshots --schedule ket-qua\schedule.csv --data-vf D:\VinAI\day24\Data-VF --round 1 --flags-out ket-qua\flags_eval_r1.csv --out ket-qua\script_eval_r1.json
-.venv\Scripts\python.exe scripts\bev_viz.py ket-qua\flags_eval_r1.csv --snapshot ket-qua\snapshots\r1_L1_T.csv --data-vf D:\VinAI\day24\Data-VF --checks ket-qua\checks.py --out ket-qua\bev\r1_L1_T
+.venv\Scripts\python.exe ket-qua\checks.py ket-qua\snapshots\r2_L<n>_<vai>.csv --data-vf D:\VinAI\day24\Data-VF
+.venv\Scripts\python.exe scripts\script_eval.py ket-qua\checks.py ket-qua\audit_log_r2.csv --snapshots ket-qua\snapshots --schedule ket-qua\schedule_r2.csv --data-vf D:\VinAI\day24\Data-VF --round 2 --flags-out ket-qua\flags_eval_r2.csv --out ket-qua\script_eval_r2.json
 ```
