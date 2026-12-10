@@ -1,7 +1,7 @@
 # Report Vòng 1 · Tự Review Chính Mình (Self-Review)
 
-- **Nhóm:** `03096-vtv24h` (`K5-L23`) · **SEED:** `202624` · **SHA256:** `b4aef23bdddd576614edc2a9cb2cadf9913a4d02f0dc4629fa1e0f5a83ed5c43`
-- **Mục tiêu Vòng 1:** Mỗi tác giả tự sửa pre-label `r0_L<n>.csv` theo [guideline_v0.md](guideline_v0.md), sau đó **tự review lại chính 6 frame của mình** qua 4 view LiDAR + 7 camera + `checks_starter.py`, ghi lại các lỗi tự phát hiện vào [audit_log_self.csv](audit_log_self.csv) và khóa snapshot `r1_L<n>_T.csv` trước khi chuyển sang Vòng 2 (kiểm chéo `K1`).
+- **Nhóm:** `03096-vtv24h` (`K5-L23`) · **Nguồn frame:** `15 frame Day 14 (D14-A/B) + 3 frame Day 13 (D13)` · **SHA256:** `9be02ac13ac85ea0546717214eef43633bb6af1a3f619443b1a707e4cd61e6ec`
+- **Mục tiêu Vòng 1:** Mỗi tác giả rà soát lại bộ nhãn nền `r0_L<n>.csv` (kế thừa từ các task Day 13/14 trên CVAT của `Dang`, vốn chưa qua rà theo chuẩn siết chặt của Day 24 và có thể còn sót đối tượng/lỗi đáy-kích thước) theo [guideline_v0.md](guideline_v0.md), **tự review lại 100% 6 frame của mình** qua 4 view LiDAR + 7 camera + `checks_starter.py`, ghi các lỗi tự phát hiện vào [audit_log_self.csv](audit_log_self.csv) và khóa snapshot `r1_L<n>_T.csv` trước khi chuyển sang Vòng 2 (kiểm chéo `K1`).
 
 ---
 
@@ -9,36 +9,36 @@
 
 | Phần việc | Thành viên (`Bí danh` · `MSSV`) | 6 frame được giao | Đầu vào | Đầu ra bắt buộc sau Self-Review |
 | --- | --- | --- | --- | --- |
-| `L1` | Vũ Văn Đằng (`Dang` · `2A202603046`) | `s04f50 s04f20 s03f24 s01f22 s01f06 s02f25` | `r0_L1.csv` | `snapshots/r1_L1_T.csv` + các dòng `L1` trong `audit_log_self.csv` |
-| `L2` | Đinh Hồng Hải (`Hai` · `2A202603096`) | `s03f09 s05f49 s03f47 s02f27 s02f40 s05f02` | `r0_L2.csv` | `snapshots/r1_L2_T.csv` + các dòng `L2` trong `audit_log_self.csv` |
-| `L3` | Bùi Thảo Linh (`Linh` · `2A202603093`) | `s05f14 s01f43 s01f57 s02f11 s01f45 s01f27` | `r0_L3.csv` | `snapshots/r1_L3_T.csv` + các dòng `L3` trong `audit_log_self.csv` |
+| `L1` | Vũ Văn Đằng (`Dang` · `2A202603046`) | `s01f02 s02f01 s03f08 s04f41 s05f35 s05f19` | `r0_L1.csv` | `snapshots/r1_L1_T.csv` + các dòng `L1` trong `audit_log_self.csv` |
+| `L2` | Đinh Hồng Hải (`Hai` · `2A202603096`) | `s01f20 s01f33 s02f28 s03f32 s04f08 s05f43` | `r0_L2.csv` | `snapshots/r1_L2_T.csv` + các dòng `L2` trong `audit_log_self.csv` |
+| `L3` | Bùi Thảo Linh (`Linh` · `2A202603093`) | `s01f59 s02f55 s03f16 s03f51 s04f28 s04f53` | `r0_L3.csv` | `snapshots/r1_L3_T.csv` + các dòng `L3` trong `audit_log_self.csv` |
 
 ---
 
 ## 2. Kiểm kê dữ liệu thật & Cảnh báo bẫy (Đã kiểm tra trực tiếp trên `Data-VF`)
 
-Các thông số điểm LiDAR (`total`, `in_50m`, `z_p5`) được đo trực tiếp từ file `.bin`, và đặc điểm hiện trường được quan sát từ ảnh `cam01` tương ứng của 18 frame:
+Các thông số điểm LiDAR (`total`, `in_50m`, `z_p5`) được đo trực tiếp từ file `.bin`, cùng số hộp `r0` lấy từ Day 13/14 và cờ `checks_starter.py` ghi nhận ngay ở đầu vào:
 
-| Phần việc | Frame | Tổng điểm LiDAR | Điểm `≤ 50 m` | `z_p5` (m) | Đối tượng & Bẫy cần lưu ý khi Self-Review (quan sát từ `cam01`) |
-| --- | --- | ---: | ---: | ---: | --- |
-| `L1` (`Dang`) | `s04f50` | 61.716 | 58.216 | -1,86 | Nhiều `Car` gần + SUV trắng mép phải; 1 `Cyclist` (xe máy phía trước); dải phân cách kim loại |
-| `L1` (`Dang`) | `s04f20` | 59.114 | 52.908 | -1,79 | Giao lộ đông, xe bị che khuất sau sedan xanh; van trắng ló sau hàng xe trái; người/xe 2 bánh sát rào phải |
-| `L1` (`Dang`) | `s03f24` | 65.813 | 59.127 | -1,81 | 2 `Car`, 1 `Bus` xa phía trước; **bẫy xe đạp xanh dựng trống vỉa hè phải** (không gán `Cyclist`) |
-| `L1` (`Dang`) | `s01f22` | 65.913 | 60.607 | -1,75 | SUV trắng mép trái, xe tại ngã tư; `Cyclist` tại vạch qua đường phải; người đi bộ/xe xa bên trái |
-| `L1` (`Dang`) | `s01f06` | 65.709 | 61.191 | -1,97 | **Bẫy `Car/Truck`**: xe van bạc chạy ngược chiều làn trái; `Bus` xa; `Pedestrian` lẫn trong bụi cây phải |
-| `L1` (`Dang`) | `s02f25` | 68.350 | 63.243 | -2,01 | Xe ngược chiều qua dải phân cách; **bẫy xe đạp vàng dựng trống tại trạm buýt trái** |
-| `L2` (`Hai`) | `s03f09` | 66.305 | 64.370 | -1,75 | **Bẫy `Car/Truck`**: van giao hàng trắng-xanh & tải nhỏ phía trước; `Cyclist` làn phải khuất bụi cây |
-| `L2` (`Hai`) | `s05f49` | 66.624 | 63.966 | -1,99 | Đường thưa (1 `Car` xa) nhưng có **dãy hàng chục xe máy dựng trống vỉa hè phải** + đầu xe xanh mép phải |
-| `L2` (`Hai`) | `s03f47` | 66.676 | 62.037 | -1,77 | `Bus` đang qua giao lộ; 3–4 `Car`; `Cyclist` đội mũ bảo hiểm trắng ở làn phải |
-| `L2` (`Hai`) | `s02f27` | 68.641 | 64.685 | -1,97 | Xe Audi bạc ngược chiều trái, 3 `Car` phía trước; xe đạp dựng trống dưới nhà chờ trái |
-| `L2` (`Hai`) | `s02f40` | 69.289 | 65.823 | -1,90 | Đường thoáng, 2 `Car` trước; **bẫy `E5` người đi bộ sát gốc cây vỉa hè phải** |
-| `L2` (`Hai`) | `s05f02` | 67.644 | 65.329 | -1,76 | 2 `Car` + **van giao hàng đỏ-trắng (`Car/Truck`)**; xe đỏ bị bụi cây dải phân cách che bên trái |
-| `L3` (`Linh`) | `s05f14` | 65.666 | 57.625 | -1,86 | SUV sẫm mép phải, sedan giữa; **van cao nóc trắng (Iveco) & `Truck` xanh lá làn ngược chiều** bị bụi cây che phần dưới |
-| `L3` (`Linh`) | `s01f43` | 66.311 | 62.022 | -1,87 | Nhiều `Car` + **cụm người đi bộ/xe đạp dày đặc bên vỉa hè phải** (bẫy `R-03096-02` người đi cạnh xe đạp) |
-| `L3` (`Linh`) | `s01f57` | 65.790 | 61.521 | -1,86 | Nhiều `Car` chồng che khuất giữa đường; `Bus` xanh lá xa bên trái; cụm xe đạp + người vỉa hè phải |
-| `L3` (`Linh`) | `s02f11` | 66.335 | 58.698 | -2,00 | **Minivan xanh-trắng** mép trái, SUV & sedan; **nhóm `Pedestrian` đi bộ sau hàng rào vỉa hè phải** |
-| `L3` (`Linh`) | `s01f45` | 66.206 | 62.027 | -1,89 | Khung cảnh kế tiếp `s01f43` (thêm xe xanh làn trái) — kiểm tra tính nhất quán lớp/kích thước cùng xe |
-| `L3` (`Linh`) | `s01f27` | 66.145 | 59.339 | -1,89 | **`Truck` thùng hở đầu trắng** làn trái; sedan trắng; `Pedestrian` & `Cyclist` giữa hàng xe đạp vỉa hè phải |
+| Phần việc | Frame | Nguồn `r0` | Tổng điểm LiDAR | Điểm `≤ 50 m` | `z_p5` (m) | Hộp `r0` (≤50m) & Cờ starter | Đối tượng & Bẫy cần lưu ý khi Self-Review (quan sát từ `cam01–cam09` + BEV) |
+| --- | --- | --- | ---: | ---: | ---: | --- | --- |
+| `L1` (`Dang`) | `s01f02` | `D14-B` | 63.959 | 53.417 | -1,82 | 30 (30) · 9 cờ (`6 E2, 3 E3`) | Ngã tư đông: đủ 5 lớp (`15 Car, 9 Ped, 4 Cyc, 1 Truck, 1 Bus`); rà hộp `Truck/Car` sát xe trắng `cam01/03`, `Pedestrian` & `Cyclist` trên `cam05/07/08/09` |
+| `L1` (`Dang`) | `s02f01` | `D14-B` | 60.864 | 57.237 | -1,78 | 7 (7) · 0 cờ | `Bus` lớn sát mép trái (`cam01/03/05/06`), `5 Car`, `1 Truck` xa (`cam09`); kiểm tra `Cyclist` chạy làn phải trên `cam03` xem có sót `E5` |
+| `L1` (`Dang`) | `s03f08` | `D14-B` | 66.325 | 64.436 | -1,76 | 14 (14) · 5 cờ (`4 E2, 1 E3`) | **Bẫy `Car/Truck`**: van chở hàng trắng (`cam01/03`) + tải nhỏ phía trước; `2 Cyclist` vỉa hè phải (`cam01/07`); rà 4 hộp bị cờ `E2` |
+| `L1` (`Dang`) | `s04f41` | `D14-A` | 61.397 | 56.359 | -1,97 | 12 (9) · 1 cờ (`E2`) | Sedan đỏ phía trước (`cam01/03`), SUV trắng sát hông (`cam07/08`); kiểm tra hộp `Cyclist` (`5369`, cờ `E2`) gần xe đỏ và các xe xa `cam05` |
+| `L1` (`Dang`) | `s05f35` | `D14-A` | 68.300 | 65.562 | -1,76 | 8 (6) · 1 cờ (`E3`) | **Bẫy `Car/Truck/Bus` (`ĐX-02`)**: 2 hộp gắn `Bus` trên xe van/minibus (`cam03/05/09`, cờ `E3` ở `5374`); kiểm tra cả xe phía sau `cam08/09` |
+| `L1` (`Dang`) | `s05f19` | `D13` | 68.251 | 66.330 | -1,75 | 13 (13) · 10 cờ (`6 E2, 4 E3`) | Nhãn Day 13 nhiều lỗi đáy & kích thước: 2 `Truck` phía sau (`cam05/09`) bị cờ `E2+E3`, SUV đen sau bụi cây trái (`cam01`), `Pedestrian` `E2+E3` |
+| `L2` (`Hai`) | `s01f20` | `D14-A` | 66.257 | 62.767 | -1,83 | 14 (14) · 3 cờ (`2 E2, 1 E6`) | Sedan trắng cắt sát mép trái (`cam01/05/06`), `Bus` trái, `Pedestrian` sau bụi cây (`cam07/08`), hộp `5296` bị cờ `E6` `<5` điểm |
+| `L2` (`Hai`) | `s01f33` | `D14-B` | 66.215 | 61.696 | -1,79 | 6 (6) · 2 cờ (`1 E2, 1 E6`) | **Bẫy xe đạp dựng trống**: dãy hàng chục xe đạp vàng/xanh vỉa hè (`cam01/07/08`), `Pedestrian` `5542` bị cờ `E2+E6` tại góc vỉa hè |
+| `L2` (`Hai`) | `s02f28` | `D14-B` | 68.249 | 64.379 | -1,90 | 9 (9) · 1 cờ (`E3`) | Đường hai chiều qua hàng rào trắng, `9 Car`, rà hướng `yaw` xe ngược chiều và hộp bị cờ `E3` (`5548`) |
+| `L2` (`Hai`) | `s03f32` | `D14-B` | 66.845 | 62.367 | -1,76 | 5 (5) · 1 cờ (`E3`) | Frame thưa (`5` hộp): SUV trắng mép phải (`cam01/07`), `Cyclist` + `Pedestrian` (`cam03`), `Bus` tại trạm phía sau (`cam08/09`); rà kỹ `E5` |
+| `L2` (`Hai`) | `s04f08` | `D14-B` | 62.588 | 58.077 | -1,84 | 17 (17) · 4 cờ (`3 E2, 1 E3`) | MPV đen mép phải (`cam08/09`), `Bus` + `Truck` làn ngược chiều qua rào vàng (`cam05/06/09`); rà kích thước `Bus` (`5560`) & đáy 3 `Car` |
+| `L2` (`Hai`) | `s05f43` | `D13` | 62.279 | 48.887 | -1,98 | 22 (20) · 21 cờ (`9 E2, 12 E3`) | **Trọng điểm lỗi Day 13**: van xanh (`Car`?), xe tải ben xanh lá (`Truck`), minibus trắng (`Bus`?), cụm hộp chồng/lệch quanh xe đỏ `cam05/06/09` |
+| `L3` (`Linh`) | `s01f59` | `D14-B` | 65.604 | 61.373 | -1,80 | 18 (18) · 2 cờ (`2 E2`) | Giao lộ nhiều `Car` + sedan trắng sát trái (`cam05/06`) + **hàng xe đạp dựng trống vỉa hè phải** (`cam01/07`) + `Cyclist/Pedestrian` |
+| `L3` (`Linh`) | `s02f55` | `D14-B` | 69.865 | 67.364 | -2,07 | 8 (7) · 1 cờ (`E2`) | Xe chạy qua dải phân cách trắng (`cam01/05/06`), ít vật thể; rà xe bị cây/rào che và `1` cờ `E2` (`5440`) |
+| `L3` (`Linh`) | `s03f16` | `D13` | 65.731 | 63.189 | -1,69 | 17 (17) · 7 cờ (`4 E2, 2 E3, 1 E6`) | **Đa bẫy**: `Truck` thùng hở sát trái (`cam05/06`), minivan bạc phía sau (`cam09` đang gắn `Car`), đám đông `Pedestrian/Cyclist` (`cam01/03/07`) |
+| `L3` (`Linh`) | `s03f51` | `D14-B` | 66.290 | 62.284 | -1,77 | 9 (8) · 1 cờ (`E2`) | `Bus` xa làn trái (`cam01/03/06`), `Cyclist` sau hàng rào trắng bên phải (`cam07/08`), Audi trắng phía sau (`cam09`) |
+| `L3` (`Linh`) | `s04f28` | `D14-B` | 60.173 | 54.911 | -1,76 | 15 (15) · 2 cờ (`2 E2`) | `Bus` ngược chiều (`cam01/03/06`), nhiều `Car` dọc rào vàng (`cam05/06`), xe máy (`Cyclist`) phía sau (`cam08/09`) |
+| `L3` (`Linh`) | `s04f53` | `D14-B` | 61.264 | 56.823 | -1,80 | 9 (9) · 1 cờ (`E2`) | SUV trắng mép phải (`cam07/08`), sedan đỏ (`cam01/03`), **bảo vệ mặc áo phản quang đứng ở cổng phải `cam07`** (kiểm tra `E5` nếu trong 50 m) |
 
 ---
 
@@ -47,7 +47,7 @@ Các thông số điểm LiDAR (`total`, `in_50m`, `z_p5`) được đo trực t
 1. **Hướng đầu (`R-03096-01`):** Đối chiếu ảnh camera (`cam01/03/05–09`) cho mọi xe đang đỗ, quay đầu, xe van/tải hai đầu gần vuông — bảo đảm mũi tên chỉ đúng đầu vật lý (`sai số ≤ 15°`).
 2. **Đáy hộp (`R-03096-03`):** Kiểm view `Side`, hạ **cả khối hộp** sát mặt tiếp xúc (`|z_đáy − z_nền| ≤ 0,15 m`).
 3. **Kích thước & Tâm (`R-03096-04`, `R-03096-07`):** Kiểm view `Top` & `Front`, ôm sát cụm điểm, không nhầm `Car` vs `Truck` ở các xe van/minivan/tải nhỏ.
-4. **Xe hai bánh & Ca mơ hồ (`R-03096-02`, Mục 2 Guideline v0):** Loại bỏ hộp ma trên xe đạp/xe máy dựng trống (`s03f24, s02f25, s05f49, s01f43...`). Với mọi ca khó, gắn rõ nhãn quyết định trong cột `ghi_chu` của nhật ký: `allow_guess` (che khuất rõ lớp / hướng Pedestrian xa), `need_review` (cắt mép `cam01` / che khuất `1–4` điểm / người đứng cạnh xe đạp / van mờ), `E9_pending` (dắt xe đạp `ĐX-01` / minibus `ĐX-02`), hoặc `low_lidar_skip` (`0` điểm LiDAR `> 35 m`).
+4. **Xe hai bánh & Ca mơ hồ (`R-03096-02`, Mục 2 Guideline v0):** Loại bỏ hộp ma trên xe đạp/xe máy dựng trống (`s01f33, s01f59, s03f16...`) nếu có. Với mọi ca khó, gắn rõ nhãn quyết định trong cột `ghi_chu` của nhật ký: `allow_guess` (che khuất rõ lớp / hướng Pedestrian xa), `need_review` (cắt mép `cam01` / che khuất `1–4` điểm / người đứng cạnh xe đạp / van mờ), `E9_pending` (dắt xe đạp `ĐX-01` / minibus `ĐX-02`), hoặc `low_lidar_skip` (`0` điểm LiDAR `> 35 m`).
 5. **Chạy kiểm tự động trước khi bàn giao:**
    ```sh
    python scripts/checks_starter.py ket-qua/snapshots/r1_L<n>_T.csv --data-vf Data-VF
@@ -62,18 +62,18 @@ Các thông số điểm LiDAR (`total`, `in_50m`, `z_p5`) được đo trực t
 
 | Phần việc | Tác giả (Self) | Hộp `r0` | Hộp `r1_T` | Kept | Edited | Deleted | Added | Chi phí sửa | Tiết kiệm | Cờ `checks_starter.py` còn lại |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `L1` | `Dang` | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ |
-| `L2` | `Hai` | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ |
-| `L3` | `Linh` | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ |
-| **Tổng** | **3 thành viên** | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ |
+| `L1` | `Dang` | `84` (79 ≤50m) | `84` (79 ≤50m) | `82` | `2` *(5 hộp có tinh chỉnh)* | `0` | `0` | `1.0` | `98,8%` | `24` (giảm từ `26`) |
+| `L2` | `Hai` | `73` (71 ≤50m) | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | `32` (trước sửa) |
+| `L3` | `Linh` | `76` (74 ≤50m) | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | `14` (trước sửa) |
+| **Tổng** | **3 thành viên** | **`233`** | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ |
 
 ### 4.2 Bảng lỗi tự phát hiện & tự sửa trong Self-Review (từ `audit_log_self.csv`)
 
 | Thành viên | `E1` | `E2` | `E3` | `E4` | `E5` | `E6` | `E7` | `E8` | `E9` | Tổng lỗi tự bắt | Ca mơ hồ bàn giao cho `K1` lưu ý |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `Dang` (`L1`) | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[TBD]_ | _[Ghi frame/box_id nếu có ca phân xử]_ |
+| `Dang` (`L1`) | `0` | `4` | `2` | `0` | `0` | `0` | `0` | `1` | `0` | `7` (5 hộp) | `s01f02 #6466` (lỗi `ground_z` 5% kéo xuống `-2,37 m`); còn `24` cờ `E2/E3` (`s01f02`, `s03f08`, `s04f41`, `s05f19`, `s05f35`) chuyển `K1` (`Hai`) rà tiếp theo `guideline_v0` |
 | `Hai` (`L2`) | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[TBD]_ | _[Ghi frame/box_id nếu có ca phân xử]_ |
 | `Linh` (`L3`) | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[TBD]_ | _[Ghi frame/box_id nếu có ca phân xử]_ |
 
 ### 4.3 Kết luận chuyển giao sang Vòng 2
-- **Trạng thái Vòng 1:** Đã phân xong dữ liệu `18` frame thật (`SEED=202624`), hoàn thành tiền kiểm dữ liệu và cảnh báo bẫy cho từng frame; chờ từng tác giả xuất `r0_L<n>.csv`, `r1_L<n>_T.csv` và điền số liệu tự kiểm thực tế trước khi chuyển máy cho `K1` ở Vòng 2.
+- **Trạng thái Vòng 1:** Đã chốt 18 frame (15 frame Day 14 + 3 frame Day 13, `SHA256 = 9be02ac1...`), kiểm kê dữ liệu LiDAR/cờ starter cho từng frame và chuẩn bị xong `r0_L1..L3.csv`. **`Dang` đã hoàn thành Self-Review `L1` (`r1_L1_T.csv`)** và bàn giao sang Vòng 2 cho `Hai` (`K1`); chờ `Hai` (`L2`) và `Linh` (`L3`) hoàn thành Vòng 1 trên phần việc của mình.

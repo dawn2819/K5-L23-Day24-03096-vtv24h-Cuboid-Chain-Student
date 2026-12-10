@@ -25,13 +25,13 @@ Theo `docs/lab-day24.html` mục 8.5 và `docs/qc5.html`, với lô `3 phần vi
 1. **Hạn ngạch mẫu cuboid (`qc5.csv`):**
    - Tổng mẫu: **`≥ 60` cuboid duy nhất** trong bán kính `50 m` từ bộ `r2_L<n>_K2.csv` đã khóa.
    - Phân bổ công bằng: **`≥ 20` cuboid / phần việc** (`L1 ≥ 20`, `L2 ≥ 20`, `L3 ≥ 20`, vượt chuẩn tối thiểu `≥ 10`).
-   - Độ phủ bắt buộc: **`≥ 6` cuboid ở frame bẫy/khó**, có ít nhất **`≥ 1` `Truck` hoặc `Bus`** (ví dụ `Bus` ở `s03f47`, `s01f57`, `s03f24`; `Truck` ở `s01f27`, `s05f14`, `s03f09`), và **lấy cả dải trên `30–50 m`** nếu có hộp.
+   - Độ phủ bắt buộc: **`≥ 6` cuboid ở frame bẫy/khó**, có ít nhất **`≥ 1` `Truck` hoặc `Bus`** (ví dụ `Bus` ở `s02f01`, `s01f20`, `s04f28`; `Truck` ở `s03f08`, `s05f19`, `s05f43`, `s03f16`), và **lấy cả dải trên `30–50 m`** nếu có hộp.
    - Ghi lại `SEED` bốc ngẫu nhiên khi rút mẫu và đánh dấu `ambiguous_pending=yes` nếu vướng `ĐX` còn `cho_duyet`.
 2. **Kế hoạch quét frame tìm `E5` (`qc5-frames.csv`):**
    - Chốt trước tối thiểu **`2` frame / phần việc = `6` frame** (vượt chuẩn `≥ 1` frame/phần việc), ưu tiên frame thưa hoặc có bẫy người đi bộ/xe 2 bánh:
-     - `L1`: `s04f20` (giao lộ đông, che khuất), `s01f06` (van + người đi bộ trong bụi cây).
-     - `L2`: `s05f49` (hàng xe máy dựng trống + xe mép ảnh), `s02f40` (đường thoáng có người đi bộ sát gốc cây).
-     - `L3`: `s01f43` (cụm người & xe đạp dày đặc), `s02f11` (người đi bộ sau hàng rào + minivan).
+     - `L1`: `s01f02` (ngã tư đông, đa lớp), `s05f19` (bẫy Day 13 + xe sau bụi cây).
+     - `L2`: `s01f33` (dãy xe đạp dựng trống + `Pedestrian` thưa điểm), `s05f43` (giao lộ đông Day 13 nhiều xe chồng).
+     - `L3`: `s03f16` (đám đông người & xe đạp tại vạch qua đường), `s04f53` (người đứng cổng phải `cam07` + xe sát mép).
    - Nhớ luật cứng: **`E5` đã xác minh ở `≤ 30 m` = lỗi nặng → `Rework` ngay cả khi mẫu cuboid 60 hộp đạt `≤ 5%`!**
 
 ---

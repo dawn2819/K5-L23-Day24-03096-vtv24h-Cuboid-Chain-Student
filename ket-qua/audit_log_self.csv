@@ -1,1 +1,8 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L1,s01f02,6466,Truck,Dang,Dang,1,E2,chinh,co,T,"ha day -0.965 -> -1.701 m (ground_z percentile 5% bi nhieu thap o -2.37 m nen van bi co starter)"
+1,L1,s01f02,6466,Truck,Dang,Dang,1,E3,chinh,co,T,"chinh kich thuoc l 7.392 -> 6.200 m, w 2.628 -> 2.542 m, h 2.598 -> 2.768 m"
+1,L1,s01f02,6468,Car,Dang,Dang,1,E2,chinh,co,T,"ha day -1.556 -> -1.717 m sat mat duong (-1.795 m)"
+1,L1,s02f01,6500,Truck,Dang,Dang,1,E8,nhe,co,T,"bat occluded 0 -> 1 do bi xe phia truoc che khuat >=20%"
+1,L1,s03f08,6507,Car,Dang,Dang,1,E2,chinh,co,T,"ha day -1.533 -> -1.603 m, het co R_DAY"
+1,L1,s03f08,6514,Car,Dang,Dang,1,E2,chinh,co,T,"ha day -1.282 -> -1.745 m sat mat duong (-1.755 m), het co R_DAY"
+1,L1,s03f08,6514,Car,Dang,Dang,1,E3,chinh,co,T,"chinh chieu cao h 1.661 -> 1.933 m theo cum diem"

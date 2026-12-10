@@ -2,7 +2,7 @@
 
 - Mã nhóm: `03096-vtv24h`
 - Lớp: `K5-L23`
-- SEED chia 18 frame ngẫu nhiên (`Data-VF`, 300 frame): `202624`
+- Nguồn chọn 18 frame: `15 frame Day 14 (D14-2A202603046-A/B) + 3 frame Day 13 (D13-2A202603046)` (nhãn nền `r0` kế thừa từ CVAT Day 13/14 để review theo chuẩn Day 24)
 
 Dùng bí danh hoặc mã vai trong CSV/audit log; bảng dưới ánh xạ đầy đủ bí danh ↔ họ tên ↔ mã học viên và vai trò qua **3 vòng review** (Vòng 1 tự review chính mình → Vòng 2 kiểm chéo `schedule.csv` → Vòng 3 kiểm chéo đảo cặp có cổng QC `schedule_r2.csv`).
 
@@ -18,9 +18,9 @@ Dùng bí danh hoặc mã vai trong CSV/audit log; bảng dưới ánh xạ đ�
 
 | Phần việc | 6 frame được giao | Vòng 1 · Tự review chính mình (`T → Self`) | Vòng 2 · Kiểm chéo 1 (`schedule.csv`) | Vòng 3 · Kiểm chéo 2 có cổng QC (`schedule_r2.csv`) |
 | --- | --- | --- | --- | --- |
-| `L1` | `s04f50 s04f20 s03f24 s01f22 s01f06 s02f25` | `Dang` (T) tự kiểm `r0_L1 → r1_L1_T` | `Hai` (K1) → `Linh` (K2) | `Linh` (K1) → `Hai` (K2) |
-| `L2` | `s03f09 s05f49 s03f47 s02f27 s02f40 s05f02` | `Hai` (T) tự kiểm `r0_L2 → r1_L2_T` | `Linh` (K1) → `Dang` (K2) | `Dang` (K1) → `Linh` (K2) |
-| `L3` | `s05f14 s01f43 s01f57 s02f11 s01f45 s01f27` | `Linh` (T) tự kiểm `r0_L3 → r1_L3_T` | `Dang` (K1) → `Hai` (K2) | `Hai` (K1) → `Dang` (K2) |
+| `L1` | `s01f02 s02f01 s03f08 s04f41 s05f35 s05f19` | `Dang` (T) tự kiểm `r0_L1 → r1_L1_T` | `Hai` (K1) → `Linh` (K2) | `Linh` (K1) → `Hai` (K2) |
+| `L2` | `s01f20 s01f33 s02f28 s03f32 s04f08 s05f43` | `Hai` (T) tự kiểm `r0_L2 → r1_L2_T` | `Linh` (K1) → `Dang` (K2) | `Dang` (K1) → `Linh` (K2) |
+| `L3` | `s01f59 s02f55 s03f16 s03f51 s04f28 s04f53` | `Linh` (T) tự kiểm `r0_L3 → r1_L3_T` | `Dang` (K1) → `Hai` (K2) | `Hai` (K1) → `Dang` (K2) |
 
 | Trách nhiệm | Thành viên |
 | --- | --- |
