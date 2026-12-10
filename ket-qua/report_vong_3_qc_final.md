@@ -1,8 +1,9 @@
 # Report Vòng 3 · Kiểm Chéo Có Cổng QC (`K1↔K2`) & Nghiệm Thu QC 5
 
 - **Nhóm:** `03096-vtv24h` (`K5-L23`) · **Lịch áp dụng:** [schedule_r2.csv](schedule_r2.csv) (`--round 2` trong `scripts/session.py`)
-- **Đầu vào:** Bộ `r1_L<n>_K2.csv` làm nền xuất phát, `guideline_v1.md` (chỉ áp dụng CR `da_duyet`), và cổng QC `ket-qua/checks.py`.
-- **Đầu ra:** `audit_log_r2.csv` (có cột `co_bi_script_co`), snapshot `r2_L<n>_T/K1/K2.csv` (bộ `r2_L<n>_K2.csv` khóa làm **bản nhãn v1**), `qc5.csv`, `qc5-frames.csv`, `decision.md` (hoặc `qc5.pdf`), `member_report_v1.md`.
+- **Đầu vào:** Bộ `r1_L<n>_K2.csv` làm nền xuất phát, [guideline_v1.md](guideline_v1.md) *(0/4 CR được duyệt nên giữ nguyên quy tắc `v0` + cổng QC)*, và cổng QC `ket-qua/checks.py`.
+- **Trạng thái Vòng 3 hiện tại:** `Dang` đã hoàn tất [guideline_v1.md](guideline_v1.md) và lượt Tác giả `L1` ([r2_L1_T.csv](snapshots/r2_L1_T.csv): `85` cuboid / `80` hộp `≤ 50 m`; nâng/hạ chuẩn `6` hộp `E2/E3`, bật `4 E8`, thêm `1 E5` `s03f08 #6936`, **`0` cờ lỗi thật** ở cổng QC `checks.py`). Đang chờ `Hai` hoàn tất `r1_L3_K2.csv` & `r2_L2_T.csv` và `Linh` nhận `L1 K1` (`r2_L1_K1.csv`), `L3 T` (`r2_L3_T.csv`), sau đó mới có đầu vào cho `Dang` kiểm `L2 K1` / `L3 K2` và `Linh` chốt QC 5.
+- **Đầu ra cuối vòng:** `audit_log_r2.csv` (có cột `co_bi_script_co`), snapshot `r2_L<n>_T/K1/K2.csv` (bộ `r2_L<n>_K2.csv` khóa làm **bản nhãn v1**), `qc5.csv`, `qc5-frames.csv`, `decision.md` (hoặc `qc5.pdf`), `member_report_v1.md`.
 
 ---
 
