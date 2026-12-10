@@ -3,12 +3,12 @@
     {
       "tac_gia": "Dang",
       "ma_loi": "E2",
-      "so_loi": 9
+      "so_loi": 13
     },
     {
       "tac_gia": "Dang",
       "ma_loi": "E3",
-      "so_loi": 12
+      "so_loi": 16
     },
     {
       "tac_gia": "Dang",
@@ -18,8 +18,49 @@
     {
       "tac_gia": "Dang",
       "ma_loi": "E8",
-      "so_loi": 10
+      "so_loi": 15
+    },
+    {
+      "tac_gia": "Hai",
+      "ma_loi": "E2",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "Hai",
+      "ma_loi": "E3",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "Hai",
+      "ma_loi": "E4",
+      "so_loi": 2
+    },
+    {
+      "tac_gia": "Hai",
+      "ma_loi": "E6",
+      "so_loi": 1
+    },
+    {
+      "tac_gia": "Hai",
+      "ma_loi": "E8",
+      "so_loi": 5
     }
   ],
-  "loi_con_ton_sau_k1": []
+  "loi_con_ton_sau_k1": [
+    {
+      "k1": "Hai",
+      "ma_loi": "E2",
+      "so_loi": 4
+    },
+    {
+      "k1": "Hai",
+      "ma_loi": "E3",
+      "so_loi": 4
+    },
+    {
+      "k1": "Hai",
+      "ma_loi": "E8",
+      "so_loi": 5
+    }
+  ]
 }

@@ -34,4 +34,4 @@ Dùng bí danh hoặc mã vai trong CSV/audit log; bảng dưới ánh xạ đ�
 
 - `Dang` (`2A202603046`): [Điền việc đã làm ở Vòng 1–2 và 1 thay đổi định lượng thử ở Vòng 3]
 - `Hai` (`2A202603096`): [Điền việc đã làm ở Vòng 1–2 và 1 thay đổi định lượng thử ở Vòng 3]
-- `Linh` (`2A202603093`): [Điền việc đã làm ở Vòng 1–2 và 1 thay đổi định lượng thử ở Vòng 3]
+- `Linh` (`2A202603093`): Hoàn thành Self-Review `L3` (`72` lỗi tự sửa trên `35` hộp + thêm `1 E5` bảo vệ `#6697`, giảm `47 → 2` cờ `checks.py` / `0` cờ 6 luật mới), kiểm chéo `L2 K1` (`10` lỗi, giảm `9 → 4` cờ) và `L1 K2` (`13` lỗi, giảm `7 → 5` cờ). Thay đổi định lượng thử ở Vòng 3: chạy cổng QC `checks.py` (0 cờ 6 luật mới) kết hợp checklist riêng cho bộ 3 lỗi `E2/E3/E8` trên 100% hộp `cam01/07/09`, đặt mục tiêu `≤ 0,80` lỗi / 10 hộp sau `K2` (giảm ≥ 60% lỗi `E2+E3` từ nền tự rà) và `0` lỗi bỏ lọt khi làm `K1 (L1)`.

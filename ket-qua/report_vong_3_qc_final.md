@@ -31,8 +31,8 @@ Theo `docs/lab-day24.html` mục 8.5 và `docs/qc5.html`, với lô `3 phần vi
    - Chốt trước tối thiểu **`2` frame / phần việc = `6` frame** (vượt chuẩn `≥ 1` frame/phần việc), ưu tiên frame thưa hoặc có bẫy người đi bộ/xe 2 bánh:
      - `L1`: `s01f02` (ngã tư đông, đa lớp), `s05f19` (bẫy Day 13 + xe sau bụi cây).
      - `L2`: `s01f33` (dãy xe đạp dựng trống + `Pedestrian` thưa điểm), `s05f43` (giao lộ đông Day 13 nhiều xe chồng).
-     - `L3`: `s03f16` (đám đông người & xe đạp tại vạch qua đường), `s04f53` (người đứng cổng phải `cam07` + xe sát mép).
-   - Nhớ luật cứng: **`E5` đã xác minh ở `≤ 30 m` = lỗi nặng → `Rework` ngay cả khi mẫu cuboid 60 hộp đạt `≤ 5%`!**
+     - `L3`: `s03f16` (đám đông người & xe đạp tại vạch qua đường — đã chỉnh `#6662` dời tâm `0,76 m` ôm cụm `12` điểm ở `r1_L3_T`), `s04f53` (bảo vệ mặc áo phản quang tại cổng phải `cam07`, `d=12,0 m` — đã bổ sung `#6697` `E5` từ Vòng 1 để tránh `Rework` khi QC5).
+   - Nhớ luật cứng: **`E5` đã xác minh ở `≤ 30 m` = lỗi nặng → `Rework` ngay cả khi mẫu cuboid 60 hộp đạt `≤ 5%`!** *(QA Lead `Linh` sẽ chốt `qc5.csv`, `qc5-frames.csv` và `decision.md` ngay sau khi cả 3 bản khóa `r2_L1_K2.csv`, `r2_L2_K2.csv`, `r2_L3_K2.csv` được hoàn tất.)*
 
 ---
 

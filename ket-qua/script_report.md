@@ -120,16 +120,21 @@ Chạy `ket-qua/checks.py` trước và sau các bước chỉnh sửa đã th�
 | --- | ---: | ---: | ---: | --- |
 | `r0_L1.csv` (pre-label) | `79` | `26` | `52` | Trước Vòng 1 |
 | `r1_L1_T.csv` (sau `Dang` T) | `79` | `4` | `23` | Trước `K1` (`4` cờ nền `R_DAY` + `19` cờ 6 luật mới) |
-| **`r1_L1_K1.csv` (sau `Hai` K1)** | **`79`** | **`4`** | **`7` (`-69,6%` so với `r1_L1_T`)** | **`4` cờ giả `R_DAY`** (`#3374, #3395, #3413, #3446` đã xác minh); **`2` cờ xa `R_HEADROOM`** (`#3412` ở `33,9 m`, `#3432` ở `47,9 m`); **`1` ca `R_DAY_STRICT`** (`#3410` lệch `+0,168 m` cần `Linh` K2 hạ đáy). Riêng 6 luật mới giảm **`19 → 3` (`-84,2%`)** |
+| `r1_L1_K1.csv` (sau `Hai` K1) | `79` | `4` | `7` (`-69,6%` so với `r1_L1_T`) | `4` cờ giả `R_DAY` (`#3374, #3395, #3413, #3446`); `2` cờ `R_HEADROOM` (`#3412, #3432`); `1` ca `R_DAY_STRICT` (`#3410`) |
+| **`r1_L1_K2.csv` (sau `Linh` K2)** | **`79`** | **`4`** | **`5` (`-78,3%` so với `r1_L1_T`)** | **`0` cờ lỗi thật!** Chỉ còn `4` cờ giả `R_DAY` đã xác minh + `1` cờ LiDAR thưa ở `47,9 m` (`#3432`); đã sửa sạch `#3410` (`R_DAY_STRICT`) và `#3412` (`R_HEADROOM`) |
 | `r0_L2.csv` (pre-label) | `71` | `32` | `68` | Trước Vòng 1 Self-Review |
-| **`r1_L2_T.csv` (sau `Hai` T)** | **`73`** | **`1`** | **`8` (`-88,2%` so với `r0_L2`)** | **`1` người thật thưa điểm** (`s01f33 #3311`, `4` pts sau bồn cây, ghi chú `need_review`); **`4` cờ `R_YAW_PCA`** xe đỗ lộ 1 mặt cản; **`2` cờ `R_CLASS_SIZE_CONFLICT`** xe van cao (`#3302 h=2,26 m`, `#3366 h=2,30 m` giao `K1` soát lại); **`1` cờ biên `R_DAY_STRICT`** (`#3320` `+0,17 m` gần vỉa hè) |
-| `r0_L3.csv` (pre-label) | `74` | `14` | `36` | Chờ `Linh` thực hiện `r1_L3_T.csv` |
+| `r1_L2_T.csv` (sau `Hai` T) | `73` | `1` | `9` (`-86,8%` so với `r0_L2`) | `1` ca `<5` điểm (`#3311`, `R_PTS` + `R_NON_GROUND_PTS`); `4` cờ `R_YAW_PCA`; `2` cờ `R_CLASS_SIZE_CONFLICT` (`#3302, #3366`); `1` cờ `R_DAY_STRICT` (`#3320`) |
+| **`r1_L2_K1.csv` (sau `Linh` K1)** | **`72`** | **`0`** | **`4` (`-55,6%` so với `r1_L2_T`)** | **`0` cờ `checks_starter.py`**, **`0` cờ `R_DAY_STRICT / R_CLASS_SIZE_CONFLICT / R_NON_GROUND_PTS`**; chỉ còn `4` cờ giả `R_YAW_PCA` đã xác minh là xe xa lộ 1 mặt cản (`#3310, #3321, #3356, #3358`) |
+| `r0_L3.csv` (pre-label) | `74` | `14` | `47` | Trước Vòng 1 Self-Review |
+| **`r1_L3_T.csv` (sau `Linh` T)** | **`75`** | **`2`** | **`2` (`-95,7%` so với `r0_L3`)** | **`0` cờ trên toàn bộ 6 luật mới của nhóm!** Chỉ còn `2` cờ giả `R_DAY` do bụi cây giữa đường (`s01f59 #6629`, `s03f51 #6671`) đã xác minh |
+
+> **Cập nhật đánh giá 3 snapshot trước-sửa đã có audit (`r1_L1_T`, `r1_L1_K1`, `r1_L2_T` — tổng `58` lỗi trong `audit_log_r1.csv`, `0` ngoài mẫu):** `ket-qua/checks.py` phát `38` cờ, khớp `20/58` (**Recall `34,5%`**, hoặc **`52,6%` = `20/38`** trên nhóm lỗi hình học/lớp `E1–E6` sau khi loại `20` ca `E8` camera; **Precision tối thiểu `52,6%` = `20/38`**, riêng 6 luật mới đạt **`66,7%` = `20/30`**). Nổi bật: `R_DAY_STRICT` đạt **`10/11` (`90,9%`)**, `R_CLASS_SIZE_CONFLICT` đạt **`4/6` (`66,7%`)**, `R_NON_GROUND_PTS` & `R_PTS` cùng đạt **`1/1` (`100%`)** trên ca thật `s01f33 #3311`.
 
 ---
 
 ## 6. Lệnh chạy chuẩn hóa khi gộp đủ 6 snapshot Vòng 1 của cả nhóm
 
-Ngay khi `Linh` (`L3 T`, `L2 K1`, `L1 K2`) và `Dang` (`L3 K1`, `L2 K2`) đẩy đủ snapshot và dòng nhật ký vào `ket-qua/audit_log_r1.csv`, nhóm chạy lại chính xác hai lệnh sau để sinh báo cáo JSON chính thức toàn nhóm (không cần sửa code `checks.py`):
+`Linh` đã hoàn tất toàn bộ phần việc Vòng 1–2 (`r1_L3_T`, `r1_L2_K1`, `r1_L1_K2` và `audit_log_r1.csv`). Ngay khi `Dang` (`L3 K1`, `L2 K2`) và `Hai` (`L3 K2`) đẩy 3 snapshot còn lại và gộp nhật ký vào `ket-qua/audit_log_r1.csv`, nhóm chạy lại chính xác hai lệnh sau để sinh báo cáo JSON chính thức toàn nhóm (không cần sửa code `checks.py`):
 
 ```powershell
 .venv\Scripts\python.exe scripts\script_eval.py ket-qua\checks.py ket-qua\audit_log_r1.csv --snapshots ket-qua\snapshots --schedule ket-qua\schedule.csv --data-vf D:\VinAI\day24\Data-VF --round 1 --flags-out ket-qua\flags_eval_r1.csv --out ket-qua\script_eval_r1.json
