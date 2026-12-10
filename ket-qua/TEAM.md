@@ -32,6 +32,6 @@ Dùng bí danh hoặc mã vai trong CSV/audit log; bảng dưới ánh xạ đ�
 
 ## Cam kết cải thiện cá nhân (cập nhật sau Vòng 2 vào báo cáo nhóm)
 
-- `Dang` (`2A202603046`): [Điền việc đã làm ở Vòng 1–2 và 1 thay đổi định lượng thử ở Vòng 3]
+- `Dang` (`2A202603046`): Hoàn thành Self-Review `L1` (`26 → 4` cờ giả starter), viết `rule_class_size_conflict` + `cr_form.csv` (`ĐX-01..ĐX-04`), hoàn thành kiểm chéo `L3 K1` (`22` lỗi: `5 E2`, `1 E3`, `4 E5`, `12 E8`; hạ `47 → 2 → 3` cờ `R_DAY` giả & `0` cờ 6 luật mới) và `L2 K2` (`6` lỗi `T` sót sau K1: `2 E2`, `1 E3`, `3 E8`; `0` lỗi do K1 gây thêm). Thay đổi định lượng thử ở Vòng 3: chạy cổng QC `checks.py` (0 cờ thật `R_DAY_STRICT`/`R_HEADROOM`/`R_CLASS_SIZE_CONFLICT`) kết hợp rà `cam01/cam09` theo ngưỡng `occluded ≥ 20%` trên 100% hộp để giảm mật độ `E2+E3` trên `L1` từ `3,67` xuống `≤ 1,50` lỗi / 10 hộp.
 - `Hai` (`2A202603096`): [Điền việc đã làm ở Vòng 1–2 và 1 thay đổi định lượng thử ở Vòng 3]
 - `Linh` (`2A202603093`): Hoàn thành Self-Review `L3` (`72` lỗi tự sửa trên `35` hộp + thêm `1 E5` bảo vệ `#6697`, giảm `47 → 2` cờ `checks.py` / `0` cờ 6 luật mới), kiểm chéo `L2 K1` (`10` lỗi, giảm `9 → 4` cờ) và `L1 K2` (`13` lỗi, giảm `7 → 5` cờ). Thay đổi định lượng thử ở Vòng 3: chạy cổng QC `checks.py` (0 cờ 6 luật mới) kết hợp checklist riêng cho bộ 3 lỗi `E2/E3/E8` trên 100% hộp `cam01/07/09`, đặt mục tiêu `≤ 0,80` lỗi / 10 hộp sau `K2` (giảm ≥ 60% lỗi `E2+E3` từ nền tự rà) và `0` lỗi bỏ lọt khi làm `K1 (L1)`.

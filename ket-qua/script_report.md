@@ -125,16 +125,18 @@ Chạy `ket-qua/checks.py` trước và sau các bước chỉnh sửa đã th�
 | `r0_L2.csv` (pre-label) | `71` | `32` | `68` | Trước Vòng 1 Self-Review |
 | `r1_L2_T.csv` (sau `Hai` T) | `73` | `1` | `9` (`-86,8%` so với `r0_L2`) | `1` ca `<5` điểm (`#3311`, `R_PTS` + `R_NON_GROUND_PTS`); `4` cờ `R_YAW_PCA`; `2` cờ `R_CLASS_SIZE_CONFLICT` (`#3302, #3366`); `1` cờ `R_DAY_STRICT` (`#3320`) |
 | **`r1_L2_K1.csv` (sau `Linh` K1)** | **`72`** | **`0`** | **`4` (`-55,6%` so với `r1_L2_T`)** | **`0` cờ `checks_starter.py`**, **`0` cờ `R_DAY_STRICT / R_CLASS_SIZE_CONFLICT / R_NON_GROUND_PTS`**; chỉ còn `4` cờ giả `R_YAW_PCA` đã xác minh là xe xa lộ 1 mặt cản (`#3310, #3321, #3356, #3358`) |
+| **`r1_L2_K2.csv` (sau `Dang` K2)** | **`72`** | **`0`** | **`4`** | **`0` cờ `checks_starter.py`**, giữ nguyên `0` cờ thật trên cả `6` luật mới (`4` cờ `R_YAW_PCA` là false alarm đã xác minh); `K2` chỉnh `#3301` Bus (`-1,90..+1,35 m`), `#3309` Car (`-1,81..-0,22 m`) và bật `3 E8` |
 | `r0_L3.csv` (pre-label) | `74` | `14` | `47` | Trước Vòng 1 Self-Review |
-| **`r1_L3_T.csv` (sau `Linh` T)** | **`75`** | **`2`** | **`2` (`-95,7%` so với `r0_L3`)** | **`0` cờ trên toàn bộ 6 luật mới của nhóm!** Chỉ còn `2` cờ giả `R_DAY` do bụi cây giữa đường (`s01f59 #6629`, `s03f51 #6671`) đã xác minh |
+| `r1_L3_T.csv` (sau `Linh` T) | `75` | `2` | `2` (`-95,7%` so với `r0_L3`) | **`0` cờ trên toàn bộ 6 luật mới của nhóm!** Chỉ còn `2` cờ giả `R_DAY` do bụi cây giữa đường (`s01f59 #6629`, `s03f51 #6671`) đã xác minh |
+| **`r1_L3_K1.csv` (sau `Dang` K1)** | **`79`** | **`3`** | **`3`** | **`0` cờ trên cả 6 luật mới của nhóm!** `2` cờ `R_DAY` giả cũ + `1` cờ `R_DAY` giả trên đảo vỉa hè cho hộp `E5` mới `#6848`; đã bổ sung `4 E5`, sửa `5 E2 / 1 E3`, bật `12 E8` |
 
-> **Cập nhật đánh giá 3 snapshot trước-sửa đã có audit (`r1_L1_T`, `r1_L1_K1`, `r1_L2_T` — tổng `58` lỗi trong `audit_log_r1.csv`, `0` ngoài mẫu):** `ket-qua/checks.py` phát `38` cờ, khớp `20/58` (**Recall `34,5%`**, hoặc **`52,6%` = `20/38`** trên nhóm lỗi hình học/lớp `E1–E6` sau khi loại `20` ca `E8` camera; **Precision tối thiểu `52,6%` = `20/38`**, riêng 6 luật mới đạt **`66,7%` = `20/30`**). Nổi bật: `R_DAY_STRICT` đạt **`10/11` (`90,9%`)**, `R_CLASS_SIZE_CONFLICT` đạt **`4/6` (`66,7%`)**, `R_NON_GROUND_PTS` & `R_PTS` cùng đạt **`1/1` (`100%`)** trên ca thật `s01f33 #3311`.
+> **Cập nhật đánh giá 6 snapshot hiện có trong `ket-qua/snapshots` (`r1_L1_T/K1`, `r1_L2_T/K1`, `r1_L3_T/K1` — `86` dòng `audit_log_r1.csv`, gồm `82` lỗi so được + `4 E5` ngoài mẫu):** `ket-qua/checks.py` phát `47` cờ, khớp `20/82` (**Recall `24,4%`**, **Precision tối thiểu `42,6%` = `20/47`**; riêng `6` luật mới đạt **`20/33 = 60,6%`** precision tối thiểu). Nổi bật: `R_DAY_STRICT` đạt **`10/21` (`47,6%` recall, `90,9%` precision)**, `R_CLASS_SIZE_CONFLICT` đạt **`4/6` (`66,7%`)**, `R_NON_GROUND_PTS` & `R_PTS` đạt **`1/1` (`100%`)** trên `s01f33 #3311`. *(Lưu ý: `r1_L3_K1` chưa có `luot=3` từ `Hai`, nên con số cuối cùng toàn nhóm sẽ khóa lại khi `Hai` đẩy `r1_L3_K2.csv` và gộp `luot=3` cho `L3`.)*
 
 ---
 
-## 6. Lệnh chạy chuẩn hóa khi gộp đủ 6 snapshot Vòng 1 của cả nhóm
+## 6. Lệnh chạy chuẩn hóa khi gộp đủ `r1_L3_K2.csv` của cả nhóm
 
-`Linh` đã hoàn tất toàn bộ phần việc Vòng 1–2 (`r1_L3_T`, `r1_L2_K1`, `r1_L1_K2` và `audit_log_r1.csv`). Ngay khi `Dang` (`L3 K1`, `L2 K2`) và `Hai` (`L3 K2`) đẩy 3 snapshot còn lại và gộp nhật ký vào `ket-qua/audit_log_r1.csv`, nhóm chạy lại chính xác hai lệnh sau để sinh báo cáo JSON chính thức toàn nhóm (không cần sửa code `checks.py`):
+`Dang` và `Linh` đã hoàn tất toàn bộ phần việc Vòng 1–2 (`L1 T/K2`, `L2 K1/K2`, `L3 T/K1`, `audit_log_r1.csv`, `cr_form.csv`). Ngay khi **`Hai`** hoàn thành lượt cuối **`L3 K2`** (`r1_L3_K2.csv` trên CVAT và gộp `luot=3` `L3` vào `ket-qua/audit_log_r1.csv`), nhóm chạy lại 2 lệnh sau + `python -m labkit --checkpoint round-1` để khóa JSON Vòng 2 trước khi sang Vòng 3:
 
 ```powershell
 .venv\Scripts\python.exe scripts\script_eval.py ket-qua\checks.py ket-qua\audit_log_r1.csv --snapshots ket-qua\snapshots --schedule ket-qua\schedule.csv --data-vf D:\VinAI\day24\Data-VF --round 1 --flags-out ket-qua\flags_eval_r1.csv --out ket-qua\script_eval_r1.json
