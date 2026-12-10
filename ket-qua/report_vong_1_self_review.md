@@ -63,7 +63,7 @@ Các thông số điểm LiDAR (`total`, `in_50m`, `z_p5`) được đo trực t
 | Phần việc | Tác giả (Self) | Hộp `r0` | Hộp `r1_T` | Kept | Edited | Deleted | Added | Chi phí sửa | Tiết kiệm | Cờ `checks_starter.py` còn lại |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `L1` | `Dang` | `84` (79 ≤50m) | `84` (79 ≤50m) | `67` | `15` *(22 hộp tinh chỉnh; `#6539, #6545` tính 2 del + 2 add trong `prelabel cost`)* | `2` | `2` | `10.1` | `88,0%` | `4` (giảm từ `26`; 4 cờ còn lại đều là false alarm) |
-| `L2` | `Hai` | `73` (71 ≤50m) | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | `32` (trước sửa) |
+| `L2` | `Hai` | `73` (71 ≤50m) | `75` (73 ≤50m) | `32` | `36` *(46 hộp tinh chỉnh + thêm 2 xe `E5`; 5 hộp thu gọn mạnh ở `s05f43` tính 5 del + 5 add trong `prelabel cost`)* | `5` | `7` | `26.5` | `64,7%` | `1` (giảm từ `32`; chỉ còn `#3311` `s01f33` `need_review`) |
 | `L3` | `Linh` | `76` (74 ≤50m) | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | `14` (trước sửa) |
 | **Tổng** | **3 thành viên** | **`233`** | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ |
 
@@ -72,8 +72,8 @@ Các thông số điểm LiDAR (`total`, `in_50m`, `z_p5`) được đo trực t
 | Thành viên | `E1` | `E2` | `E3` | `E4` | `E5` | `E6` | `E7` | `E8` | `E9` | Tổng lỗi tự bắt | Ca mơ hồ bàn giao cho `K1` lưu ý |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | `Dang` (`L1`) | `1` | `18` | `17` | `2` | `0` | `0` | `0` | `5` | `0` | `43` (22 hộp) | Đã xử lý sạch toàn bộ lỗi thực trong `24` cờ `E2/E3`; chỉ giữ nguyên `4` cờ false alarm đã xác minh cho `K1` (`Hai`) đối chiếu: `s01f02 #6466` (`ground_z` 5% dính nhiễu `-2,37 m`), `s01f02 #6487` (xe trước che đáy nên `ground_z` dính thân xe `-1,06 m`), `s03f08 #6505` (`Cyclist` trên làn xe đạp cao `-1,43 m`, cao hơn lòng đường `-1,73 m`), `s05f19 #6538` (SUV sau bụi hoa đổ `ground_z` `-0,74 m`, thân thực chạm mặt đường `-1,47 m`) |
-| `Hai` (`L2`) | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[TBD]_ | _[Ghi frame/box_id nếu có ca phân xử]_ |
+| `Hai` (`L2`) | `4` | `31` | `23` | `2` | `2` | `0` | `0` | `21` | `0` | `83` (46 hộp + 2 `E5`) | Đã xử lý sạch toàn bộ `31/32` cờ starter (`0` cờ `R_DAY/R_SIZE`), sửa 3 ca ngược đầu `E1` nặng (`s01f20 #3299/#3307`, `s05f43 #3369`) + 1 lệch hướng (`s03f32 #3329`), thêm 2 xe thiếu `E5` (`s04f08` xe bạc sau `#3335`, `s05f43` xe xanh trước Bus `#3354`); bàn giao 2 ca `need_review` cho `K1` (`Linh`): `s01f33 #3311` (`Pedestrian` sau bồn hoa `26,3 m` chỉ còn 4 điểm `R_PTS`) và `s05f43 #3366` (van cao nóc đen `h=2,30 m`, ranh giới `Car/Truck`) |
 | `Linh` (`L3`) | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[0]_ | _[TBD]_ | _[Ghi frame/box_id nếu có ca phân xử]_ |
 
 ### 4.3 Kết luận chuyển giao sang Vòng 2
-- **Trạng thái Vòng 1:** Đã chốt 18 frame (15 frame Day 14 + 3 frame Day 13, `SHA256 = 9be02ac1...`), kiểm kê dữ liệu LiDAR/cờ starter cho từng frame và chuẩn bị xong `r0_L1..L3.csv`. **`Dang` đã hoàn thành Self-Review `L1` (`r1_L1_T.csv`)** và bàn giao sang Vòng 2 cho `Hai` (`K1`); chờ `Hai` (`L2`) và `Linh` (`L3`) hoàn thành Vòng 1 trên phần việc của mình.
+- **Trạng thái Vòng 1:** Đã chốt 18 frame (15 frame Day 14 + 3 frame Day 13, `SHA256 = 9be02ac1...`), kiểm kê dữ liệu LiDAR/cờ starter cho từng frame và chuẩn bị xong `r0_L1..L3.csv`. **`Dang` đã hoàn thành Self-Review `L1` (`r1_L1_T.csv`)** và **`Hai` đã hoàn thành Self-Review `L2` (`r1_L2_T.csv`, giảm 32 → 1 cờ `need_review`)** bàn giao sang Vòng 2 cho `Linh` (`K1`); chờ `Linh` hoàn thành Vòng 1 cho `L3` (`r1_L3_T.csv`).
