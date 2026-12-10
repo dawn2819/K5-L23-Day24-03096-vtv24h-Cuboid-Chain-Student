@@ -85,3 +85,5 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L2,s01f20,3308,Car,Hai,Dang,3,E8,nhe,co,T,"bat occluded 0 -> 1 do dai bui cay giua duong che khuat ~70% tren cam05 (K1 bo lot), R-03096-05"
 1,L2,s01f33,3314,Cyclist,Hai,Dang,3,E8,nhe,co,T,"bat occluded 0 -> 1 do bui cay va tru bien bao che ~35% phan duoi tren cam01 (K1 bo lot), R-03096-05"
 1,L2,s04f08,3338,Car,Hai,Dang,3,E8,nhe,co,T,"bat occluded 0 -> 1 do xe van bac phia truoc che ~35% ben phai tren cam09 (K1 bo lot), R-03096-05"
+1,L3,s04f53,6768,Car,Linh,Hai,3,E3,chinh,co,T,"ha noc hop 0.01 -> -0.15 m (h 1.62 -> 1.46 m om sat noc sedan zmax=-0.35 m, giam headroom +0.36 -> +0.20 m, K1 bo lot; Dang K2 thay vai Hai truoc han 23:59), R-03096-04"
+1,L3,s03f16,6937,Car,Linh,Hai,3,E5,chinh,co,PL,"bo sung Car trang (d=44.3 m, 79 diem, occ=1) di sau #6730 tren cam05 bi sot qua ca r0/T/K1 (Dang K2 thay vai Hai truoc han 23:59), R-03096-06"

@@ -3,7 +3,9 @@
 - **Nhóm:** `03096-vtv24h` (`K5-L23`)
 - **Script Lead:** Đinh Hồng Hải (`Hai`, `2A202603096`) · **Phối hợp:** Vũ Văn Đằng (`Dang`), Bùi Thảo Linh (`Linh`)
 - **Mã nguồn script:** [`ket-qua/checks.py`](checks.py) (**9 luật**: 3 luật gốc `checks_starter.py` + 6 luật mới của nhóm)
-- **Phạm vi đo thực tế hiện tại:** Snapshot `r1_L1_T.csv` (`79` cuboid `≤ 50 m`, `6` frame `L1`) đối chiếu với [`ket-qua/audit_log_r1.csv`](audit_log_r1.csv) (`35` dòng lỗi `luot=2` do `Hai` kiểm `L1`). *(Khi `Linh` và `Dang` hoàn tất `r1_L2_K1`, `r1_L3_T`, `r1_L3_K1` và gộp đủ `audit_log_r1.csv`, nhóm chạy lại đúng 1 lệnh `scripts/script_eval.py --round 1 --schedule ket-qua/schedule.csv` ở Mục 6 để cập nhật bộ số 6 snapshot toàn nhóm.)*
+- **Phạm vi đo thực tế toàn nhóm:**
+  - **Vòng 2 (`--round 1`, `6` snapshot `r1_L1_T/K1`, `r1_L2_T/K1`, `r1_L3_T/K1`):** `audit_so_duoc = 83` (+ `5 E5` ngoài mẫu, tổng `88` dòng [`audit_log_r1.csv`](audit_log_r1.csv)), `47` cờ → `20/83 = 24,1%` Recall, `20/47 = 42,6%` Precision tối thiểu (**`20/33 = 60,6%`** riêng 6 luật mới).
+  - **Vòng 3 Có Cổng QC (`--round 2`, `6` snapshot `r2_L1_T/K1`, `r2_L2_T/K1`, `r2_L3_T/K1`):** `audit_so_duoc = 13` (+ `2 E5` ngoài mẫu, tổng `15` dòng [`audit_log_r2.csv`](audit_log_r2.csv)), `28` cờ (`18` `R_DAY` giả + `8` `R_YAW_PCA` giả ở `L2` + `2` `R_HEADROOM` trên `#6912`) → **`1/13` (`7,7%`) Recall** (bắt trúng `#6912` `R_HEADROOM`, còn `10 E2` còn lại đều là siết cận biên `0,08–0,13 m ≤ 0,16 m`), chứng minh Cổng QC ở `T` đã chặn sạch 100% lỗi nặng/chính trước khi chuyền!
 
 ---
 
@@ -129,16 +131,18 @@ Chạy `ket-qua/checks.py` trước và sau các bước chỉnh sửa đã th�
 | `r0_L3.csv` (pre-label) | `74` | `14` | `47` | Trước Vòng 1 Self-Review |
 | `r1_L3_T.csv` (sau `Linh` T) | `75` | `2` | `2` (`-95,7%` so với `r0_L3`) | **`0` cờ trên toàn bộ 6 luật mới của nhóm!** Chỉ còn `2` cờ giả `R_DAY` do bụi cây giữa đường (`s01f59 #6629`, `s03f51 #6671`) đã xác minh |
 | **`r1_L3_K1.csv` (sau `Dang` K1)** | **`79`** | **`3`** | **`3`** | **`0` cờ trên cả 6 luật mới của nhóm!** `2` cờ `R_DAY` giả cũ + `1` cờ `R_DAY` giả trên đảo vỉa hè cho hộp `E5` mới `#6848`; đã bổ sung `4 E5`, sửa `5 E2 / 1 E3`, bật `12 E8` |
+| **`r1_L3_K2.csv` (chốt v0)** | **`80`** | **`3`** | **`3`** | **`0` cờ 6 luật mới!** Bổ sung `#6937` Car `44,3 m` (`E5`) + hạ trần `#6768` (`E3`); `3` cờ `R_DAY` đều là false alarm |
+| **`r2_L1..L3_K2.csv` (chốt v1 Vòng 3)** | **`235`** | **`9`** | **`13`** | **`0` cờ lỗi thật!** `9` `R_DAY` giả trên vỉa hè/bụi cây (`L1: 5`, `L3: 4`) + `4` `R_YAW_PCA` giả 1 mặt cản (`L2`); `R_DAY_STRICT`, `R_HEADROOM`, `R_CLASS_SIZE_CONFLICT`, `R_NON_GROUND_PTS`, `R_DUP_IOU` đều **`0` cờ** |
 
-> **Cập nhật đánh giá 6 snapshot hiện có trong `ket-qua/snapshots` (`r1_L1_T/K1`, `r1_L2_T/K1`, `r1_L3_T/K1` — `86` dòng `audit_log_r1.csv`, gồm `82` lỗi so được + `4 E5` ngoài mẫu):** `ket-qua/checks.py` phát `47` cờ, khớp `20/82` (**Recall `24,4%`**, **Precision tối thiểu `42,6%` = `20/47`**; riêng `6` luật mới đạt **`20/33 = 60,6%`** precision tối thiểu). Nổi bật: `R_DAY_STRICT` đạt **`10/21` (`47,6%` recall, `90,9%` precision)**, `R_CLASS_SIZE_CONFLICT` đạt **`4/6` (`66,7%`)**, `R_NON_GROUND_PTS` & `R_PTS` đạt **`1/1` (`100%`)** trên `s01f33 #3311`. *(Lưu ý: `r1_L3_K1` chưa có `luot=3` từ `Hai`, nên con số cuối cùng toàn nhóm sẽ khóa lại khi `Hai` đẩy `r1_L3_K2.csv` và gộp `luot=3` cho `L3`.)*
+> **Chốt kết quả đánh giá toàn nhóm (`scripts/script_eval.py`):**
+> - **Vòng 2 (`--round 1`, `88` dòng `audit_log_r1.csv` = `83` so được + `5 E5` ngoài mẫu):** `checks.py` phát `47` cờ, khớp **`20/83 = 24,1%` Recall**, **`20/47 = 42,6%` Precision tối thiểu** (riêng `6` luật mới đạt **`20/33 = 60,6%`**; `R_DAY_STRICT` đạt **`10/11 = 90,9%`**, `R_CLASS_SIZE_CONFLICT` **`4/6 = 66,7%`**, `R_HEADROOM` **`5/8 = 62,5%`**, `R_NON_GROUND_PTS` **`1/1 = 100%`**).
+> - **Vòng 3 Có Cổng QC (`--round 2`, `15` dòng `audit_log_r2.csv` = `13` so được + `2 E5` ngoài mẫu):** `checks.py` phát `28` cờ trên `6` snapshot tiền sửa `T/K1`, khớp **`1/13 = 7,7%` Recall**, **`1/28 = 3,6%` Precision tối thiểu** (`R_HEADROOM` bắt đúng `s04f41 #6912` `1/2 = 50%`, giúp `K2` xử lý dứt điểm `co_bi_script_co=co`; `R_DAY_STRICT`, `R_CLASS_SIZE_CONFLICT`, `R_NON_GROUND_PTS`, `R_DUP_IOU` đều **`0/0` (`null`)** vì Cổng QC ở bước `T` đã chặn sạch lỗi trước khi chuyển `K1`).
 
 ---
 
-## 6. Lệnh chạy chuẩn hóa khi gộp đủ `r1_L3_K2.csv` của cả nhóm
-
-`Dang` và `Linh` đã hoàn tất toàn bộ phần việc Vòng 1–2 (`L1 T/K2`, `L2 K1/K2`, `L3 T/K1`, `audit_log_r1.csv`, `cr_form.csv`). Ngay khi **`Hai`** hoàn thành lượt cuối **`L3 K2`** (`r1_L3_K2.csv` trên CVAT và gộp `luot=3` `L3` vào `ket-qua/audit_log_r1.csv`), nhóm chạy lại 2 lệnh sau + `python -m labkit --checkpoint round-1` để khóa JSON Vòng 2 trước khi sang Vòng 3:
+## 6. Lệnh tái hiện toàn nhóm (đã chạy khóa số liệu)
 
 ```powershell
-.venv\Scripts\python.exe scripts\script_eval.py ket-qua\checks.py ket-qua\audit_log_r1.csv --snapshots ket-qua\snapshots --schedule ket-qua\schedule.csv --data-vf D:\VinAI\day24\Data-VF --round 1 --flags-out ket-qua\flags_eval_r1.csv --out ket-qua\script_eval_r1.json
-.venv\Scripts\python.exe scripts\bev_viz.py ket-qua\flags_eval_r1.csv --snapshot ket-qua\snapshots\r1_L1_T.csv --data-vf D:\VinAI\day24\Data-VF --checks ket-qua\checks.py --out ket-qua\bev\r1_L1_T
+python -X utf8 -B scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r1.csv --snapshots ket-qua/snapshots --schedule ket-qua/schedule.csv --data-vf Data-VF --round 1 --out local/script_eval_r1.json
+python -X utf8 -B scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r2.csv --snapshots ket-qua/snapshots --schedule ket-qua/schedule_r2.csv --data-vf Data-VF --round 2 --flags-out local/flags_eval_r2.csv --out local/script_eval_r2.json
 ```

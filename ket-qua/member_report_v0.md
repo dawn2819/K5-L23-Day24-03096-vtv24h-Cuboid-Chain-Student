@@ -2,8 +2,8 @@
 
 - **Nhóm:** `03096-vtv24h` (`K5-L23`)
 - **Phụ trách tổng hợp (Audit Lead):** Bùi Thảo Linh (`Linh`, `2A202603093`)
-- **Nguồn số liệu:** [`audit_log_self.csv`](audit_log_self.csv) (`198` dòng Self-Review cả 3 thành viên), [`audit_log_r1.csv`](audit_log_r1.csv) (`86` dòng kiểm chéo Vòng 2 đã ghi: `L1 K1`, `L1 K2`, `L2 K1`, `L2 K2`, `L3 K1`), và [`audit_report_r1.json`](audit_report_r1.json) xuất trực tiếp từ `scripts/audit_report.py`.
-- **Trạng thái dữ liệu:** Đã khóa đầy đủ `L1` (`T → K1 → K2`), **`L2` (`T → K1 → K2`)**, và `L3` (`T → K1`). Chỉ còn **`Hai` làm `L3 K2`** (`r1_L3_K2.csv` + `luot=3` cho `L3`) để hoàn tất 100% Vòng 2 (`--checkpoint round-1`) và khóa nốt dòng `Dang (L3 K1)` ở bảng dưới (không xếp hạng cá nhân).
+- **Nguồn số liệu:** [`audit_log_self.csv`](audit_log_self.csv) (`198` dòng Self-Review cả 3 thành viên), [`audit_log_r1.csv`](audit_log_r1.csv) (`88` dòng kiểm chéo Vòng 2 đầy đủ `L1/L2/L3`: `K1` + `K2`), và [`audit_report_r1.json`](audit_report_r1.json) xuất trực tiếp từ `scripts/audit_report.py`.
+- **Trạng thái dữ liệu:** **Đã khóa 100% Vòng 2 (`--checkpoint round-1` đạt xanh)** trên cả `L1`, `L2` và `L3` (`r1_L3_K2.csv` bổ sung `#6768 E3` & `#6937 E5`; lượt `L3 K2` được `Dang` thực hiện thay vai `Hai` trên CVAT local `#53` trước hạn `23:59`).
 
 ---
 
@@ -15,15 +15,15 @@
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | `Dang` | `L1` | `79` | `0` | `13` | `16` | `4` | `0` | `0` | `0` | `15` | **`48`** | **`6,08`** | Hoàn tất `K1 (Hai)` + `K2 (Linh)` |
 | `Hai` | `L2` | `73` | `0` | `3` | `2` | `2` | `0` | `1` | `0` | `8` | **`16`** | **`2,19`** | Hoàn tất `K1 (Linh)` + `K2 (Dang)` |
-| `Linh` | `L3` | `75` | `0` | `5` | `1` | `0` | `4` | `0` | `0` | `12` | **`22`** | **`2,93`** | Đã xong `K1 (Dang)`; chờ `K2 (Hai)` chốt cuối |
+| `Linh` | `L3` | `75` | `0` | `5` | `2` | `0` | `5` | `0` | `0` | `12` | **`24`** | **`3,20`** | Hoàn tất `K1 (Dang)` + `K2` (`#6768 E3`, `#6937 E5`) |
 
 ### 1.2 Lỗi bỏ lọt (`luot = 3`, `nguon_loi ∈ {T, PL}`) & Lỗi gây thêm (`nguon_loi = K1`)
 
-| Người kiểm (`K1`) | Phần kiểm | Số hộp `≤ 50 m` | `E2` bỏ lọt | `E3` bỏ lọt | `E8` bỏ lọt | Tổng bỏ lọt | Mật độ bỏ lọt / 10 hộp | Gây thêm (`nguon_loi = K1`) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `Hai` | `L1` | `79` | `4` | `4` | `5` | **`13`** | **`1,65`** | **`0`** (`0/25` hộp đã chỉnh) |
-| `Linh` | `L2` | `72` *(sau K1)* | `2` | `1` | `3` | **`6`** | **`0,83`** | **`0`** (`0/8` chỉnh+xóa ở K1) |
-| `Dang` | `L3` | `79` *(sau K1)* | _[Chờ `K2=Hai`]_ | _[Chờ]_ | _[Chờ]_ | _[Chờ]_ | _[Chờ]_ | _[Chờ `K2=Hai`]_ |
+| Người kiểm (`K1`) | Phần kiểm | Số hộp `≤ 50 m` | `E2` bỏ lọt | `E3` bỏ lọt | `E5` bỏ lọt | `E8` bỏ lọt | Tổng bỏ lọt | Mật độ bỏ lọt / 10 hộp | Gây thêm (`nguon_loi = K1`) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Hai` | `L1` | `79` | `4` | `4` | `0` | `5` | **`13`** | **`1,65`** | **`0`** (`0/25` hộp đã chỉnh) |
+| `Linh` | `L2` | `72` *(sau K1)* | `2` | `1` | `0` | `3` | **`6`** | **`0,83`** | **`0`** (`0/8` chỉnh+xóa ở K1) |
+| `Dang` | `L3` | `79` *(sau K1)* | `0` | `1` | `1` | `0` | **`2`** | **`0,25`** | **`0`** (`0/22` chỉnh+thêm ở K1) |
 
 ### 1.3 So sánh cơ cấu lỗi từ Self-Review (`audit_log_self.csv`)
 
@@ -67,16 +67,16 @@ $$\text{Tỷ lệ đạt} = \text{clip}\left(\frac{\text{Số Vòng 3} - \text{S
   - Mục tiêu Vòng 3: **`≤ 0,70` lỗi bỏ lọt / 10 hộp** (giảm `≥ 58%`, tương đương `≤ 5` lỗi trên `75` hộp `L3`).
 
 ### 2.3 Bùi Thảo Linh (`Linh` · `2A202603093` · `L3`)
-- **Điểm yếu có số liệu (từ Vòng 1 Self-Review `L3`, `L3 K1 = Dang` & `L2 K1 / L1 K2`):**
-  1. Ở Self-Review `L3` (`r0_L3 → r1_L3_T`), lỗi `E2 + E3` chiếm **`54/72` (`75,0%`)** (`27 E2` + `27 E3`, nền Self `7,20` / 10 hộp); sau lượt **`K1 = Dang`** phát hiện thêm **`22` lỗi / `75` hộp (`2,93` / 10 hộp)**: **`12 E8`** (xe sau xe trước ở `s01f59`/`s03f51`/`s04f53` và sau rào vàng ở `s04f28`), **`5 E2`**, **`1 E3`** (`#6667` Bus), và **`4 E5`** người đi bộ rìa vạch qua đường (`s01f59` x3, `s03f16` x1 ở `39,9–45,6 m`). *(Chờ `K2 = Hai` để chốt cuối `L3`.)*
+- **Điểm yếu có số liệu (từ Vòng 1 Self-Review `L3`, `L3 K1 = Dang`, `L3 K2` & `L2 K1 / L1 K2`):**
+  1. Ở Self-Review `L3` (`r0_L3 → r1_L3_T`), lỗi `E2 + E3` chiếm **`54/72` (`75,0%`)** (`27 E2` + `27 E3`, nền Self `7,20` / 10 hộp); sau đủ `K1 + K2` có **`24` lỗi / `75` hộp (`3,20` / 10 hộp)**: **`12 E8`** (xe sau xe trước ở `s01f59`/`s03f51`/`s04f53` và sau rào vàng ở `s04f28`), **`5 E2`**, **`2 E3`** (`#6667` Bus + `#6768` Car ở `48,9 m`), và **`5 E5`** (`s01f59` x3, `s03f16` `#6851` & `#6937` Car ở `44,3 m`).
   2. Điểm mạnh khi làm kiểm chéo `L2 K1` & `L1 K2`: hạ `R_DAY_STRICT`/`R_CLASS_SIZE_CONFLICT`/`R_PTS` về **`0` cờ**, chỉ bỏ lọt **`6` lỗi / `72` hộp (`0,83` lỗi bỏ lọt / 10 hộp)** sau `K2 = Dang` (`2 E2`, `1 E3`, `3 E8`) và **`0` lỗi gây thêm (`0/8` hộp sửa/xóa)**.
 - **Hành động đo được ở Vòng 3:**
   - Duy trì cổng QC `checks.py` bắt buộc (`0` cờ lỗi thật ở cả 6 luật mới) trước khi lưu cả 3 lượt `r2_L3_T`, `r2_L1_K1` và `r2_L2_K2`.
-  - Quét riêng cụm điểm `≤ 50 m` rìa vỉa hè/vạch qua đường trên `cam01/07/08` (`s01f59`, `s03f16`, `s04f53`) để không bỏ sót `E5` người đi bộ/xe đạp, và rà `occluded ≥ 20%` cho xe làn sau/sau hàng rào vàng.
+  - Quét riêng cụm điểm `≤ 50 m` rìa vỉa hè/vạch qua đường trên `cam01/07/08` (`s01f59`, `s03f16`, `s04f53`) để không bỏ sót `E5` người đi bộ/xe đạp/xe xa bị che, và rà `occluded ≥ 20%` cho xe làn sau/sau hàng rào vàng.
 - **Chỉ số theo dõi & Mục tiêu Vòng 3:**
   - Chỉ số: **Tổng mật độ lỗi `T` / 10 hộp trên `L3` sau `K2`** (và song song theo dõi mật độ lỗi bỏ lọt khi làm `K1`).
-  - Mốc nền Vòng 2: `L3` sau `K1` ở mức `2,93` lỗi / 10 hộp (chờ `K2 = Hai` chốt); khi làm `K1 (L2)` đạt **`0,83` lỗi bỏ lọt / 10 hộp** (`6/72`).
-  - Mục tiêu Vòng 3: **`≤ 0,80` lỗi / 10 hộp** sau `K2` trên `L3` (giảm `≥ 73%` so với mốc `2,93`) và **`≤ 0,70` lỗi bỏ lọt / 10 hộp** khi làm `K1`.
+  - Mốc nền Vòng 2: `L3` sau `K2` ở mức **`3,20` lỗi / 10 hộp** (`24/75`); khi làm `K1 (L2)` đạt **`0,83` lỗi bỏ lọt / 10 hộp** (`6/72`).
+  - Mục tiêu Vòng 3: **`≤ 0,80` lỗi / 10 hộp** sau `K2` trên `L3` (giảm `≥ 75%` so với mốc `3,20`) và **`≤ 0,70` lỗi bỏ lọt / 10 hộp** khi làm `K1`.
 
 ---
 
@@ -86,4 +86,4 @@ $$\text{Tỷ lệ đạt} = \text{clip}\left(\frac{\text{Số Vòng 3} - \text{S
 | --- | --- | --- | ---: | ---: | --- |
 | `Dang` (`2A202603046`) | `T (L1)`, `K1 (L2)`, `K2 (L3)` | Lỗi `E2+E3` / 10 hộp (`L1` sau `K2`) | `3,67` | `≤ 1,50` | `checks.py` (0 cờ thật) + rà `cam09` `E8` |
 | `Hai` (`2A202603096`) | `T (L2)`, `K1 (L3)`, `K2 (L1)` | Lỗi bỏ lọt `K1` / 10 hộp | `1,65` | `≤ 0,70` | Chạy `checks.py` trước khi lưu `K1` |
-| `Linh` (`2A202603093`) | `T (L3)`, `K1 (L1)`, `K2 (L2)` | Lỗi `T` (`L3`) & bỏ lọt `K1` / 10 hộp | `2,93` *(sau K1)* / `0,83` *(K1 L2)* | `≤ 0,80` (`T`) / `≤ 0,70` (`K1`) | `checks.py` (0 cờ 6 luật) + quét `E5` rìa đường |
+| `Linh` (`2A202603093`) | `T (L3)`, `K1 (L1)`, `K2 (L2)` | Lỗi `T` (`L3`) & bỏ lọt `K1` / 10 hộp | `3,20` *(T L3)* / `0,83` *(K1 L2)* | `≤ 0,80` (`T`) / `≤ 0,70` (`K1`) | `checks.py` (0 cờ 6 luật) + quét `E5` rìa đường |

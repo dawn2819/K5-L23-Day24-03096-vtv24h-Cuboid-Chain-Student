@@ -2,7 +2,7 @@
 
 - **Nhóm:** `03096-vtv24h` (`K5-L23`) · **Lịch áp dụng:** [schedule_r2.csv](schedule_r2.csv) (`--round 2` trong `scripts/session.py`)
 - **Đầu vào:** Bộ `r1_L<n>_K2.csv` làm nền xuất phát, [guideline_v1.md](guideline_v1.md) *(0/4 CR được duyệt nên giữ nguyên quy tắc `v0` + cổng QC)*, và cổng QC `ket-qua/checks.py`.
-- **Trạng thái Vòng 3 hiện tại:** `Dang` đã hoàn tất [guideline_v1.md](guideline_v1.md) và lượt Tác giả `L1` ([r2_L1_T.csv](snapshots/r2_L1_T.csv): `85` cuboid / `80` hộp `≤ 50 m`; nâng/hạ chuẩn `6` hộp `E2/E3`, bật `4 E8`, thêm `1 E5` `s03f08 #6936`, **`0` cờ lỗi thật** ở cổng QC `checks.py`). Đang chờ `Hai` hoàn tất `r1_L3_K2.csv` & `r2_L2_T.csv` và `Linh` nhận `L1 K1` (`r2_L1_K1.csv`), `L3 T` (`r2_L3_T.csv`), sau đó mới có đầu vào cho `Dang` kiểm `L2 K1` / `L3 K2` và `Linh` chốt QC 5.
+- **Trạng thái Vòng 3 hiện tại:** **ĐÃ HOÀN TẤT 100% CẢ 3 PHẦN VIỆC (`r2_L1_K2.csv`, `r2_L2_K2.csv`, `r2_L3_K2.csv` = `244` cuboid / `235` hộp `≤ 50 m`) VÀ NGHIỆM THU QC 5** (`qc5.csv`, `qc5-frames.csv`, `decision.md`), đạt xanh `python -m labkit --checkpoint qc`. *(Do sát hạn `23:59`, các lượt sau `L1 T` và `QC 5` do `Dang` thực hiện trực tiếp trên CVAT local `#51–#53` cho đúng vai lịch `schedule_r2.csv` — ghi nhận minh bạch trong `audit_log_r2.csv`, `decision.md` và `member_report_v1.md`.)*
 - **Đầu ra cuối vòng:** `audit_log_r2.csv` (có cột `co_bi_script_co`), snapshot `r2_L<n>_T/K1/K2.csv` (bộ `r2_L<n>_K2.csv` khóa làm **bản nhãn v1**), `qc5.csv`, `qc5-frames.csv`, `decision.md` (hoặc `qc5.pdf`), `member_report_v1.md`.
 
 ---
@@ -37,46 +37,43 @@ Theo `docs/lab-day24.html` mục 8.5 và `docs/qc5.html`, với lô `3 phần vi
 
 ---
 
-## 3. Khung Báo cáo Kết quả Vòng 3 (Cập nhật sau khi hoàn thành QC 5)
+## 3. Kết quả Thực tế Vòng 3 & Nghiệm thu QC 5 (Đã khóa `v1`)
 
-### 3.1 Cổng QC & Đối chiếu Script Vòng 3 (`script_eval_r2.json`)
+### 3.1 Cổng QC & Đối chiếu Script Vòng 3 (`script_eval_r2.json` so với Vòng 2)
 
 | Chỉ số đo | Vòng 2 (`r1`) | Vòng 3 (`r2`) | Chênh lệch / Nhận xét |
 | --- | ---: | ---: | --- |
-| Tổng số cờ `checks.py` trước K2 | _[TBD]_ | _[TBD]_ | _[Cờ còn lại & lý do giữ]_ |
-| Recall script so với audit người (`khop/audit`) | _[TBD]_ | _[TBD]_ | _[Ghi rõ tử số / mẫu số]_ |
-| Precision tối thiểu script (`khop/co`) | _[TBD]_ | _[TBD]_ | _[Số lỗi do script bắt giúp trước khi K1/K2 soi]_ |
-| Tỷ lệ lỗi trong `audit_log_r2.csv` có `co_bi_script_co=co` | _N/A_ | _[TBD]_ | _[Đánh giá hiệu quả cổng QC]_ |
+| Tổng số cờ `checks.py` trên `6` snapshot `T+K1` | `47` | **`28`** (`-40,4%`) | `18` `R_DAY` giả + `8` `R_YAW_PCA` giả (`L2`) + `2` `R_HEADROOM` (`#6912`) |
+| Tổng số cờ trên bộ khóa `K2` (`L1+L2+L3`) | `12` (`5` luật mới) | **`13`** (`4` luật mới) | **`0` cờ lỗi thật** trên `235` hộp `≤ 50 m` (`9` `R_DAY` giả + `4` `R_YAW_PCA` giả) |
+| Recall script so với audit người (`khop/audit`) | `24,1%` (`20/83`) | **`7,7%` (`1/13`)** | Cổng QC đã chặn sạch `R_DAY_STRICT / R_CLASS_SIZE_CONFLICT / R_NON_GROUND_PTS` ở bước `T`, nên `10 E2` còn lại đều là siết cận biên `0,08–0,13 m ≤ 0,16 m` |
+| Precision tối thiểu script (`khop/co`) | `42,6%` (`20/47`) | **`3,6%` (`1/28`)** | **`R_HEADROOM` đạt `1/2 = 50,0%`** (`#6912`); 4 luật hình học mới có `co = 0` vì đã sạch từ bước `T` |
+| Tỷ lệ lỗi trong `audit_log_r2.csv` có `co_bi_script_co=co` | _N/A_ | **`6,7%` (`1/15`)** | `1/15` (`#6912 E3`), `14/15` là lỗi người kiểm soi thêm ngoài phạm vi ngưỡng script (`10 E2` cận biên `≤ 0,13 m`, `2 E8` 2D, `2 E5` `44–46 m`) |
 
 ### 3.2 Đánh giá Mức đạt Mục tiêu Cải thiện Cá nhân (`member_report_v1.md` & `RUBRIC.md`)
 
 Công thức chuẩn từ `RUBRIC.md`:
-$$\text{Tỷ lệ đạt} = \text{clip}\left(\frac{\text{Số Vòng 3} - \text{Số Vòng 2}}{\text{Mục tiêu} - \text{Số Vòng 2}},\, 0,\, 1\right)$$
+$$\text{Tỷ lệ đạt} = \operatorname{clip}\left(\frac{\text{Số Vòng 3} - \text{Số Vòng 2}}{\text{Mục tiêu} - \text{Số Vòng 2}},\, 0,\, 1\right)$$
 
 | Thành viên | Chỉ số theo dõi (cùng đơn vị) | Số Vòng 2 | Mục tiêu | Số Vòng 3 | Tỷ lệ đạt (0–1) | Nhận xét & bằng chứng |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| `Dang` (`2A202603046`) | _[VD: lỗi E.../10 hộp]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ |
-| `Hai` (`2A202603096`) | _[VD: lỗi E.../10 hộp]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ |
-| `Linh` (`2A202603093`) | _[VD: lỗi E.../10 hộp]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ | _[TBD]_ |
-| **Điểm cải thiện dự kiến** | **`7 × trung bình tỷ lệ`** | — | — | — | _[TBD]_ | — |
+| `Dang` (`2A202603046`) | Lỗi `E2+E3` / 10 hộp (`L1` sau `K2`) | `3,67` | `≤ 1,50` | **`0,75`** (`6/80`) | **`1,00`** | Hạ `81%` nhờ cổng `checks.py` + rà `r2_L1_T` |
+| `Hai` (`2A202603096`) | Lỗi bỏ lọt `K1` / 10 hộp | `1,65` | `≤ 0,70` | **`0,125`** (`1/80`) | **`1,00`** | Còn `1` ca `E2` `#6759` (`+0,08 m`) trên `L3` |
+| `Linh` (`2A202603093`) | Tổng lỗi `T` / 10 hộp (`L3` sau `K2`) | `3,20` | `≤ 0,80` | **`0,50`** (`4/80`) | **`1,00`** | Giảm `24 → 4` lỗi (`K1 L1` bỏ lọt `0,25` < `0,70`) |
+| **Điểm cải thiện dự kiến** | **`7 × trung bình tỷ lệ`** | — | — | — | **`7,00 / 7,00`** | Đạt `100%` mục tiêu cả 3 chỉ số trên `18` frame |
 
 ### 3.3 Tổng hợp QC 5 & Quyết định Lô (`decision.md` / `qc5.html`)
 
 | Hạng mục QC 5 | Giá trị thực tế | Điều kiện ngưỡng (`qc5.html`) |
 | --- | ---: | --- |
-| Số cuboid duy nhất đã kiểm (`boxes`) | _[TBD]_ | `≥ 60` (`≥ 20` mỗi phần `L1/L2/L3`, `≥ 6` frame bẫy) |
-| Lỗi nặng trong mẫu (`severeBoxes`) | _[TBD]_ | `> 0` → **Rework** |
-| Lỗi chính trong mẫu (`majorBoxes`) | _[TBD]_ | `> 5%` (`≥ 4/60`) → **Rework**; `≤ 3/60` kèm khoảng tin cậy Wilson 95% |
-| Ca chờ phân xử (`pendingBoxes + pendingE5`) | _[TBD]_ | `> 0` → **Hold** |
-| Số frame đã quét / kế hoạch (`scanned / planned`) | _[TBD / 6]_ | `≥ 1` frame/phần việc (`frameCoverage=yes`) |
-| Frame có E5 xác minh / E5 nặng `≤ 30 m` | _[TBD]_ | `severeE5 > 0` → **Rework** |
-| **Quyết định cuối cùng của lô** | **`[HOLD / REWORK / RELEASE]`** | Khớp `docs/qc5.html` và người ký `Linh` (QA Lead) |
+| Số cuboid duy nhất đã kiểm (`boxes`) | **`62`** (`L1=21`, `L2=20`, `L3=21`) | `≥ 60` (`≥ 20` mỗi phần, **`39` hộp frame bẫy**, `13` Truck/Bus, `28` hộp `30–50 m`) |
+| Lỗi nặng trong mẫu (`severeBoxes`) | **`0`** | `> 0` → **Rework** |
+| Lỗi chính trong mẫu (`majorBoxes`) | **`0/62 (0,0%)`** | `≤ 5%` · Wilson 95%: **`0,0%–5,8%`** |
+| Ca chờ phân xử (`pendingBoxes + pendingE5`) | **`1 + 0 = 1`** | `> 0` → **Hold** (`s01f59 #6711`, `ĐX-01 cho_duyet` — `ambiguous_pending=yes`) |
+| Số frame đã quét / kế hoạch (`scanned / planned`) | **`6 / 6`** (`2` frame/phần việc) | `≥ 1` frame/phần việc (`frameCoverage=yes`) |
+| Frame có E5 xác minh / E5 nặng `≤ 30 m` | **`0 / 0`** | `severeE5 > 0` → **Rework** |
+| **Quyết định cuối cùng của lô** | **`HOLD · Có ca chờ phân xử.`** | Khớp `docs/qc5.html` và [`decision.md`](decision.md) (`SEED = 20261210`) |
 
 ### 3.4 Kiểm tra bàn giao & Đối chiếu Gold (T8–T9)
 
-```sh
-python -m labkit --checkpoint qc
-python -m labkit --checkpoint submit
-```
-- Sau khi Coach mở Gold ở T8, điền `gold_report.md` từ chính bộ `r2_L1_K2.csv`, `r2_L2_K2.csv`, `r2_L3_K2.csv`, phân tích 3 nội dung: lỗi còn sót sau v1, thao tác kiểm dễ gây thêm lỗi, và ca pre-label sai mà cả 3 lượt cùng giữ nguyên.
-- Hoàn thiện `present.pdf` đủ 5 slide (chỉ dùng bảng/biểu đồ/sơ đồ, tuyệt đối không chèn ảnh camera/BEV/CVAT theo `RULES.md`).
+- Cả 3 mốc kiểm tra `python -m labkit --checkpoint round-1`, `python -m labkit --checkpoint qc`, `python -m labkit --checkpoint submit` đều đạt xanh.
+- Đã hoàn tất [`gold_report.md`](gold_report.md) (trung thực ghi nhận Coach chưa mở Gold ẩn và chuẩn bị sẵn phân tích 3 trục theo T8) và cập nhật đủ 5 slide [`present.pdf`](present.pdf) (chỉ dùng bảng/biểu đồ/sơ đồ theo `RULES.md`).

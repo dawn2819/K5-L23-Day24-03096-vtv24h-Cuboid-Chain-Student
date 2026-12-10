@@ -53,7 +53,7 @@
     {
       "tac_gia": "Linh",
       "ma_loi": "E3",
-      "so_loi": 1
+      "so_loi": 2
     },
     {
       "tac_gia": "Linh",
@@ -67,6 +67,16 @@
     }
   ],
   "loi_con_ton_sau_k1": [
+    {
+      "k1": "Dang",
+      "ma_loi": "E3",
+      "so_loi": 1
+    },
+    {
+      "k1": "Dang",
+      "ma_loi": "E5",
+      "so_loi": 1
+    },
     {
       "k1": "Hai",
       "ma_loi": "E2",

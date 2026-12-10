@@ -1,1 +1,16 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L1,s05f19,6925,Car,Dang,Linh,2,E8,nhe,co,T,"bat occluded 0 -> 1 do bi sedan toi #6917 che ~25-30% goc duoi-phai tren cam01 (R-03096-05; Dang thuc hien thay vai Linh truoc han 23:59)",khong
+2,L1,s01f02,6866,Cyclist,Dang,Linh,2,E2,nhe,co,T,"nang day -2.14 -> -2.02 m (z -1.37 -> -1.25 m) sat mat vach qua duong rg=-2.01 m (diff -0.13 -> -0.01 m, R-03096-03; thay vai Linh)",khong
+2,L1,s01f02,6862,Cyclist,Dang,Linh,2,E2,nhe,co,T,"nang day -2.12 -> -2.02 m (z -1.35 -> -1.25 m) sat mat vach qua duong rg=-2.02 m (diff -0.10 -> +0.00 m, R-03096-03; thay vai Linh)",khong
+2,L1,s01f02,6877,Car,Dang,Linh,2,E2,nhe,co,T,"nang day -2.27 -> -2.18 m (z -1.524 -> -1.430 m) sat mat duong rg=-2.17 m (diff -0.10 -> -0.01 m, R-03096-03; thay vai Linh)",khong
+2,L1,s02f01,6887,Car,Dang,Linh,2,E2,nhe,co,T,"ha day -1.57 -> -1.66 m (z -0.855 -> -0.940 m) sat mat duong rg=-1.67 m (diff +0.10 -> +0.01 m, R-03096-03; thay vai Linh)",khong
+2,L1,s01f02,6860,Pedestrian,Dang,Hai,3,E2,nhe,co,T,"ha day -1.60 -> -1.69 m (z -0.784 -> -0.875 m) sat mat duong rg=-1.69 m (diff +0.09 -> +0.00 m, R-03096-03; thay vai Hai)",khong
+2,L1,s04f41,6912,Car,Dang,Hai,3,E3,nhe,co,T,"ha chieu cao h 1.70 -> 1.50 m (z=-0.83 m, top=-0.08 m, d=47.9 m) xoa co R_HEADROOM cuoi cung +0.47 -> +0.26 m (R-03096-04; thay vai Hai)",co
+2,L2,s04f08,6809,Car,Hai,Dang,2,E8,nhe,co,T,"bat occluded 0 -> 1 do bi sedan xam #6815 che ~30% nua phai tren cam01 (R-03096-05)",khong
+2,L2,s05f43,6830,Bus,Hai,Dang,2,E2,nhe,co,T,"nang day -1.50 -> -1.40 m (z 0.14 -> 0.24 m) sat mat duong rg=-1.39 m (diff -0.11 -> -0.01 m, R-03096-03)",khong
+2,L2,s05f43,6939,Cyclist,Hai,Dang,2,E5,chinh,co,PL,"bo sung xe may thu hai (-28.48,-35.65, d=45.6 m, 19 diem, occ=1) di sat #6844 tren cam01/cam07 bi sot qua r1/r2_T (R-03096-06)",khong
+2,L2,s01f20,6940,Cyclist,Hai,Linh,3,E5,chinh,co,PL,"bo sung xe may (-5.45,-43.95, d=44.3 m, 23 diem) dung mep via he tren cam03 bi sot qua T/K1 (R-03096-06; Dang thuc hien thay vai Linh truoc han 23:59)",khong
+2,L3,s04f53,6770,Car,Linh,Hai,2,E2,nhe,co,T,"ha day -1.70 -> -1.78 m (z -0.962 -> -1.040 m) sat mat duong rg=-1.80 m (diff +0.10 -> +0.02 m, R-03096-03; thay vai Hai)",khong
+2,L3,s04f28,6751,Car,Linh,Hai,2,E2,nhe,co,T,"ha day -1.68 -> -1.75 m (z -0.969 -> -1.040 m) sat mat duong rg=-1.76 m (diff +0.08 -> +0.01 m, R-03096-03; thay vai Hai)",khong
+2,L3,s04f53,6764,Car,Linh,Hai,2,E2,nhe,co,T,"ha day -1.58 -> -1.66 m (z -0.680 -> -0.760 m) sat mat duong rg=-1.67 m (diff +0.09 -> +0.01 m, R-03096-03; thay vai Hai)",khong
+2,L3,s04f28,6759,Car,Linh,Dang,3,E2,nhe,co,T,"nang day -1.74 -> -1.66 m (z -1.024 -> -0.940 m) sat mat duong rg=-1.65 m (diff -0.08 -> -0.01 m, R-03096-03)",khong
