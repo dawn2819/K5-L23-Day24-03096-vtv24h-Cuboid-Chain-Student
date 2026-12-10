@@ -4,12 +4,12 @@
 
 | Ca | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Việc cần kiểm thêm hoặc hành động kế tiếp |
 | --- | --- | --- | --- |
-| Ảnh bãi xe · Hướng đầu | | | |
-| Sơ đồ · Đáy hộp | | | |
-| Sơ đồ · Kích thước và tâm | | | |
-| Ảnh Hội An | | | |
-| Lô A | | | |
-| Lô B | | | |
-| Lô C | | | |
+| Ảnh bãi xe · Hướng đầu | Sửa hướng `yaw` của hộp (lỗi `E1` ngược đầu), giữ nguyên tâm và kích thước nếu đã ôm khít thân xe | Trong `bai-xe.jpg`, xe đen lộ cụm đèn hậu màu đỏ ở đuôi bên phải ảnh; mũi tên chỉ về cụm đèn hậu đỏ là chỉ ngược về đuôi xe | Mở góc camera đầu xe (nếu có) và BEV để xác nhận đầu xe thực hướng vào phía lề/trước, rồi xoay lại hướng mũi tên chỉ về đầu xe |
+| Sơ đồ · Đáy hộp | Hạ **cả khối hộp** xuống cho đáy chạm vạch mặt đường (lỗi `E2`), không kéo riêng cạnh đáy | Ở `day-hop.png`, hình sai giữ nguyên chiều cao `h` nhưng nhấc bổng cả hộp tạo khe hở dưới đáy; trong ảnh thật bánh xe phải chạm mặt gạch nền | Chuyển view `Side` trên CVAT để hạ đồng thời toàn bộ cuboid sát mặt tiếp xúc bánh xe và rà lại cụm điểm mặt đất quanh xe |
+| Sơ đồ · Kích thước và tâm | Hộp giữa lỗi quá nhỏ (`E3`) cần nới cạnh; hộp bên phải lỗi lệch tâm (`E7`) cần dời cả hộp | Hộp giữa giữ đúng tâm nhưng 4 cạnh cắt hụt hai đầu thân xe; hộp phải đủ kích thước nhưng trượt lệch lên và sang phải khỏi tâm xe; trong bãi xe, xe đen bị xe xanh che một phần | Nới các cạnh thiếu của hộp `E3`; dời cả hộp `E7` về đúng tâm thân xe; dùng cụm điểm LiDAR ở BEV và góc camera khác để chốt phần thân bị xe xanh che khuất |
+| Ảnh Hội An | Gán **`Pedestrian` (người đi bộ)** theo quy ước baseline của lab BTC (hoặc ghi **`Chờ kiểm thêm`** nếu cần xét quy ước hợp khối nhóm) | Trong `hoi-an.jpg`, người phụ nữ áo tím đứng cạnh xe đạp chở hàng, tay giữ ghi-đông nhưng hai chân đứng chạm mặt đường (không ngồi trên yên như người chạy xe máy bên phải) | Nếu muốn xác nhận chắc tư thế không ngồi yên xe hay xem mức tách biệt với xe, cần thêm góc ảnh nghiêng từ phía sau hoặc bên hông còn lại |
+| Lô A | **Giao lô (`Release`)** | Đã kiểm đủ 60 hộp theo hạn ngạch, 3 lỗi chính (`3/60 = 5%`), chưa thấy lỗi nặng; đã quét đủ frame không còn `E5` và không còn ca chờ | Ký chốt Release cho Lô A, lưu snapshot và audit log đúng tên file |
+| Lô B | **Sửa và kiểm lại (`Rework`)** | Dù 60 hộp mẫu không có lỗi nặng, lượt quét frame phát hiện 1 người ở khoảng cách `22 m` (`≤ 30 m`) bị bỏ sót (`E5` trong `30 m` là lỗi nặng) | Gắn hộp `Pedestrian` cho người ở `22 m`, kiểm tra thêm các frame quanh đó xem còn sót người đi bộ không rồi mới kiểm lại & giao lô |
+| Lô C | **Chờ kiểm (`Hold`)** | Có 1 vật nghi bỏ sót nhưng ảnh hiện tại chưa đủ bằng chứng xác minh và chưa có lỗi nặng khác để kết luận Rework | Ghi rõ mã frame và vị trí vật nghi thiếu vào nhật ký; mở thêm các góc camera kề (`cam01/03/05–09`) và cụm điểm LiDAR ở BEV để xác nhận vật có thuộc `≤ 50 m` và có đủ điểm thân hay không trước khi quyết định Release hay Rework |
 
-Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu:
+Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: Khi chưa đọc kỹ quy ước BTC, tôi dễ nghiêng về gán người cầm ghi-đông xe đạp ở ảnh Hội An là `Cyclist` vì tay gắn trực tiếp với xe; sau khi đối chiếu thì xác nhận quy ước baseline quy định dắt xe = `Pedestrian`. Tuy nhiên khi áp dụng vào dữ liệu thật của nhóm (ví dụ `s01f59`, `s03f16`), nếu người dắt sát xe `≤ 0,3 m` mà chỉ bọc `Pedestrian` (`l ≤ 0,9 m`) sẽ bỏ trống thân xe `1,8 m` thành background hoặc làm phình hộp vượt ngưỡng `SIZES`, nên nhóm đã lập đề xuất `ĐX-01` trong `cr_form.csv` xin Coach chốt hướng xử lý thống nhất trước Vòng 3.
